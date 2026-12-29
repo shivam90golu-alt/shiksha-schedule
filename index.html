@@ -3,167 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#14365D" />
+  <meta name="theme-color" content="#0F2942" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Shiksha Nation" />
-  <title>Shiksha Nation &#8212; Schedule App</title>
+  <title>Shiksha Nation &#8212; Schedule Control Center</title>
   <style>
     :root {
-      --navy: #14365D;
-      --navy-dark: #0D2540;
-      --bg: #F4F7FB;
+      --navy: #0F2942;
+      --navy-2: #1B3B5A;
+      --accent: #3B5BDB;
+      --accent-soft: #EEF2FF;
+      --bg: #F6F8FB;
       --card: #FFFFFF;
-      --border: #E2E8F0;
-      --text: #1E293B;
+      --surface: #F8FAFC;
+      --border: #E5E9F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-2: #475569;
       --muted: #64748B;
-      --grad-warm: linear-gradient(135deg, #FF7A18 0%, #E63B8C 52%, #4E74E8 100%);
-      --grad-cool: linear-gradient(135deg, #12C932 0%, #00B8D9 100%);
-      --free-bg: #DCFCE7;
-      --free-text: #166534;
-      --busy-bg: #FEE2E2;
+      --grad-brand: linear-gradient(90deg, #F97316 0%, #DB2777 48%, #2563EB 100%);
+      --grad-cool: linear-gradient(135deg, #10B981 0%, #0EA5E9 100%);
+      --free-bg: #ECFDF5;
+      --free-border: #A7F3D0;
+      --free-text: #065F46;
+      --busy-bg: #FEF2F2;
+      --busy-border: #FECACA;
       --busy-text: #991B1B;
+      --code-bg: #F1F5F9;
+      --code-text: #1E3A5F;
       --row-hover: #F8FAFC;
-      --card-sub: #FAFCFF;
-      --code-bg: #E0E7FF;
-      --bnav-active: #EFF6FF;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --chip-warm-bg: #FFF7ED;
+      --chip-warm-fg: #C2410C;
+      --chip-navy-bg: #EFF6FF;
+      --chip-navy-fg: #1D4ED8;
+      --chip-teal-bg: #ECFEFF;
+      --chip-teal-fg: #0E7490;
+      --chip-slate-bg: #F1F5F9;
+      --chip-slate-fg: #334155;
     }
 
     body.dark {
       --navy: #93C5FD;
-      --navy-dark: #060B16;
-      --bg: #0B1120;
-      --card: #131C31;
-      --border: #24324B;
-      --text: #E2E8F0;
+      --navy-2: #60A5FA;
+      --accent: #60A5FA;
+      --accent-soft: #1E293B;
+      --bg: #0B1220;
+      --card: #111A2C;
+      --surface: #162238;
+      --border: #1F2D45;
+      --border-strong: #2E405E;
+      --text: #F1F5F9;
+      --text-2: #CBD5E1;
       --muted: #94A3B8;
-      --free-bg: #064E3B;
+      --free-bg: rgba(16, 185, 129, 0.14);
+      --free-border: rgba(52, 211, 153, 0.28);
       --free-text: #6EE7B7;
-      --busy-bg: #7F1D1D;
+      --busy-bg: rgba(239, 68, 68, 0.14);
+      --busy-border: rgba(248, 113, 113, 0.28);
       --busy-text: #FCA5A5;
-      --row-hover: #1A2642;
-      --card-sub: #0F172A;
-      --code-bg: #1E3A8A;
-      --bnav-active: #1E293B;
+      --code-bg: #1B2842;
+      --code-text: #93C5FD;
+      --row-hover: #162238;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+      --chip-warm-bg: rgba(249, 115, 22, 0.14);
+      --chip-warm-fg: #FDBA74;
+      --chip-navy-bg: rgba(59, 130, 246, 0.15);
+      --chip-navy-fg: #93C5FD;
+      --chip-teal-bg: rgba(20, 184, 166, 0.15);
+      --chip-teal-fg: #5EEAD4;
+      --chip-slate-bg: #1E293B;
+      --chip-slate-fg: #CBD5E1;
     }
 
-    body.dark thead th { background: #1E293B; color: #F8FAFC; }
-    body.dark .tab-btn.active { background: #2563EB; color: #FFF; }
-    body.dark .btn-navy { background: #1E3A8A; }
-    body.dark select, body.dark input { background: #0F172A; color: #E2E8F0; border-color: #334155; }
-    body.dark .m-slot-pill { background: #131C31; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; transition: background 0.2s ease, color 0.2s ease; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 76px; }
-
-    .brand-bar { height: 4px; background: var(--grad-warm); width: 100%; position: sticky; top: 0; z-index: 40; }
+    .brand-bar { height: 3px; background: var(--grad-brand); width: 100%; position: sticky; top: 0; z-index: 40; }
 
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       position: sticky;
-      top: 4px;
+      top: 3px;
       z-index: 30;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-title h1 { font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: 0.4px; }
-    .brand-title p { font-size: 11px; color: var(--muted); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title h1 { font-size: 15.5px; font-weight: 700; color: var(--text); letter-spacing: 0.3px; }
+    .brand-title p { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
 
     .header-right { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--navy);
-      border-radius: 9px;
+      color: var(--text-2);
+      border-radius: 8px;
       padding: 7px 11px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
     }
+    .icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
     .install-btn {
-      background: var(--grad-cool);
+      background: #0F2942;
       color: #FFF;
-      border: none;
-      border-radius: 9px;
+      border: 1px solid #1E3A5F;
+      border-radius: 8px;
       padding: 7px 12px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       display: none;
     }
+    body.dark .install-btn { background: #2563EB; border-color: #3B82F6; }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 14px 14px 24px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 18px 18px 28px; }
 
+    /* Stats Row */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
     .stat-pill {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-    .stat-pill .val { font-size: 18px; font-weight: 800; color: var(--navy); }
-    .stat-pill .lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-
-    .actions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .action-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 13px 15px;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      box-shadow: 0 2px 8px rgba(20, 54, 93, 0.06);
+      gap: 2px;
     }
-    .action-btn:active { transform: scale(0.98); }
-    .action-btn:disabled { opacity: 0.6; cursor: wait; }
+    .stat-pill .lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-pill .val { font-size: 22px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 
-    .btn-primary { background: var(--grad-warm); color: #FFF; }
-    .btn-cool { background: var(--grad-cool); color: #FFF; }
-    .btn-navy { background: var(--navy); color: #FFF; }
-    .btn-outline { background: var(--card); color: var(--navy); border: 1.5px solid var(--border); }
+    /* Action Command Cards */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .action-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .action-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+    .action-btn:active { transform: scale(0.99); }
+    .action-btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
 
-    .action-btn .title { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-    .action-btn .sub { font-size: 11px; opacity: 0.9; }
+    .action-btn.is-primary {
+      border-color: rgba(37, 99, 235, 0.25);
+      background: linear-gradient(180deg, var(--card) 0%, var(--surface) 100%);
+    }
+    .act-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .chip-warm { background: var(--chip-warm-bg); color: var(--chip-warm-fg); }
+    .chip-navy { background: var(--chip-navy-bg); color: var(--chip-navy-fg); }
+    .chip-teal { background: var(--chip-teal-bg); color: var(--chip-teal-fg); }
+    .chip-slate { background: var(--chip-slate-bg); color: var(--chip-slate-fg); }
 
-    .tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 8px; overflow-x: auto; }
+    .act-text { display: flex; flex-direction: column; gap: 2px; }
+    .action-btn .title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .action-btn .sub { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+    .btn-primary-solid {
+      background: #0F2942;
+      color: #FFF;
+      border: 1px solid #0F2942;
+      border-radius: 9px;
+      padding: 8px 15px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary-solid:hover { background: #1B3B5A; }
+    body.dark .btn-primary-solid { background: #2563EB; border-color: #3B82F6; }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 11px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      max-width: 100%;
+    }
     .tab-btn {
       background: transparent;
       border: none;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--muted);
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.15s ease;
     }
-    .tab-btn.active { background: var(--navy); color: #FFF; }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { background: #0F2942; color: #FFF; }
+    body.dark .tab-btn.active { background: #2563EB; color: #FFF; }
 
+    /* Panels */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 2px 10px rgba(20, 54, 93, 0.04);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
       margin-bottom: 14px;
     }
     .panel-header {
@@ -171,66 +255,73 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .panel-header h2 { font-size: 15px; font-weight: 800; color: var(--navy); }
+    .panel-header h2 { font-size: 15px; font-weight: 700; color: var(--text); }
+    .section-sub { font-size: 12px; font-weight: 700; color: var(--text-2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; }
 
     select, input[type="text"], input[type="date"], input[type="url"] {
-      padding: 9px 11px;
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
       font-size: 13px;
-      color: var(--navy);
-      font-weight: 600;
-      background: #FFF;
+      color: var(--text);
+      font-weight: 500;
+      background: var(--card);
       outline: none;
       max-width: 100%;
+      transition: border-color 0.15s ease;
     }
-    select:focus, input:focus { border-color: #4E74E8; }
+    select:focus, input:focus { border-color: #3B82F6; }
     .full-w { width: 100%; }
 
-    .table-wrap { overflow-x: auto; max-height: 430px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+    /* Tables */
+    .table-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     thead th {
       position: sticky;
       top: 0;
-      background: var(--navy);
-      color: #FFF;
+      background: var(--surface);
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
       text-align: left;
-      padding: 9px 10px;
+      padding: 10px 12px;
       font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
       white-space: nowrap;
       z-index: 2;
     }
-    tbody td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; color: var(--text); }
+    tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: var(--row-hover); }
-    .badge-code { background: var(--code-bg); color: var(--navy); }
-    .bnav-btn.active { color: var(--navy); background: var(--bnav-active); }
-    .m-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--card-sub); }
 
     .slot-select {
-      padding: 6px 8px;
-      font-size: 12px;
+      padding: 6px 9px;
+      font-size: 12.5px;
       border-radius: 7px;
-      border: 1.5px solid #CBD5E1;
-      min-width: 125px;
+      border: 1px solid var(--border-strong);
+      min-width: 135px;
+      background: var(--surface);
     }
 
     .badge {
       display: inline-block;
       padding: 3px 9px;
-      border-radius: 999px;
+      border-radius: 6px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
+      border: 1px solid transparent;
     }
-    .badge-free { background: var(--free-bg); color: var(--free-text); }
-    .badge-busy { background: var(--busy-bg); color: var(--busy-text); max-width: 155px; overflow: hidden; text-overflow: ellipsis; }
-    .badge-code { background: #E0E7FF; color: var(--navy); }
+    .badge-free { background: var(--free-bg); color: var(--free-text); border-color: var(--free-border); }
+    .badge-busy { background: var(--busy-bg); color: var(--busy-text); border-color: var(--busy-border); max-width: 165px; overflow: hidden; text-overflow: ellipsis; }
+    .badge-code { background: var(--code-bg); color: var(--code-text); border-color: var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
-    .split-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 14px; }
+    .split-grid { display: grid; grid-template-columns: 1fr 1.65fr; gap: 16px; }
 
     /* Mobile Bottom Navigation */
     .bottom-nav {
@@ -241,11 +332,11 @@
       right: 0;
       background: var(--card);
       border-top: 1px solid var(--border);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
       z-index: 50;
-      box-shadow: 0 -4px 16px rgba(20, 54, 93, 0.08);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
     }
-    .bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+    .bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
     .bnav-btn {
       background: transparent;
       border: none;
@@ -254,35 +345,52 @@
       align-items: center;
       gap: 2px;
       padding: 6px 2px;
-      border-radius: 10px;
+      border-radius: 9px;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--muted);
       cursor: pointer;
     }
-    .bnav-btn .ico { font-size: 17px; }
-    .bnav-btn.active { color: var(--navy); background: #EFF6FF; }
+    .bnav-btn .ico { font-size: 16px; }
+    .bnav-btn.active { color: var(--navy); background: var(--surface); }
 
-    /* Mobile Slot Cards */
+    /* Mobile Cards */
     .mobile-cards { display: none; flex-direction: column; gap: 10px; }
     .m-card {
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 12px;
-      background: #FAFCFF;
+      background: var(--surface);
     }
     .m-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .m-card-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+    .m-card-title { font-size: 13px; font-weight: 700; color: var(--text); }
     .m-card-sub { font-size: 11.5px; color: var(--muted); }
     .m-slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
-    .m-slot-pill { background: #FFF; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 11px; }
-    .m-slot-pill .t { color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+    .m-slot-pill { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; font-size: 11px; }
+    .m-slot-pill .t { color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+
+    /* Connect Banner */
+    .connect-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid #F59E0B;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
 
     /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(13, 37, 64, 0.55);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -291,33 +399,34 @@
     }
     .modal-card {
       background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 20px;
       width: 100%;
-      max-width: 440px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+      max-width: 460px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.22);
     }
-    .modal-card h3 { font-size: 15px; color: var(--navy); margin-bottom: 8px; }
-    .modal-card p { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+    .modal-card h3 { font-size: 15.5px; color: var(--text); margin-bottom: 8px; }
+    .modal-card p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
 
     #toast {
       position: fixed;
       bottom: 78px;
-      right: 14px;
-      left: 14px;
-      max-width: 420px;
+      right: 16px;
+      left: 16px;
+      max-width: 440px;
       margin: 0 auto;
-      background: var(--navy-dark);
-      color: #FFF;
+      background: #0F172A;
+      color: #F8FAFC;
       padding: 11px 16px;
       border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.24);
       display: none;
       z-index: 99;
-      border-left: 4px solid #12E018;
+      border-left: 4px solid #10B981;
     }
     .hidden { display: none !important; }
 
@@ -329,7 +438,8 @@
       .desktop-table { display: none; }
       .mobile-cards { display: flex; }
       header { padding: 10px 14px; }
-      .brand-title h1 { font-size: 15px; }
+      .container { padding: 12px 12px 24px; }
+      .brand-title h1 { font-size: 14.5px; }
     }
   </style>
 </head>
@@ -338,7 +448,7 @@
 
   <header>
     <div class="brand">
-      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="topGrad" x1="8" y1="12" x2="54" y2="30" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#FF7A18"/>
@@ -355,7 +465,7 @@
       </svg>
       <div class="brand-title">
         <h1>SHIKSHA NATION</h1>
-        <p>Mobile & Web Schedule App &middot; v6</p>
+        <p>Schedule Control Center &middot; v7</p>
       </div>
     </div>
 
@@ -363,61 +473,73 @@
       <button class="install-btn" id="installBtn" onclick="installApp()">&#11015; Install</button>
       <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Day / Night Mode">&#127769; Night</button>
       <button class="icon-btn" onclick="init()" title="Refresh">&#8635; Sync</button>
-      <button class="icon-btn" id="settingsBtn" onclick="openSettings()" title="Connect Sheet URL">&#9881;</button>
+      <button class="icon-btn" id="settingsBtn" onclick="openSettings()" title="Sheet Connection">&#9881;</button>
     </div>
   </header>
 
   <div class="container">
-    <div id="connectBanner" class="panel hidden" style="background:#FFFBEB;border-color:#FDE68A;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-      <div style="font-size:12.5px;color:#92400E;font-weight:600;">
-        &#128279; Google Sheet abhi connected nahi hai. Live scheduling ke liye apna Apps Script Web App URL connect karein.
+    <div id="connectBanner" class="connect-banner hidden">
+      <div style="font-size:12.5px;color:var(--text-2);font-weight:500;">
+        Google Sheet abhi connected nahi hai. Live scheduling ke liye Apps Script Web App URL connect karein.
       </div>
-      <button class="action-btn btn-primary" style="padding:7px 14px;" onclick="openSettings()">Connect Sheet URL</button>
+      <button class="btn-primary-solid" onclick="openSettings()">Connect Sheet URL</button>
     </div>
 
     <div class="stats-row">
-      <div class="stat-pill"><div class="val" id="statScheduled">--</div><div class="lbl">Scheduled</div></div>
-      <div class="stat-pill"><div class="val" id="statBatches">--</div><div class="lbl">Batches</div></div>
-      <div class="stat-pill"><div class="val" id="statFaculty">--</div><div class="lbl">Faculty</div></div>
-      <div class="stat-pill"><div class="val" id="statClashes">--</div><div class="lbl">Clashes</div></div>
+      <div class="stat-pill"><div class="lbl">Scheduled Classes</div><div class="val" id="statScheduled">--</div></div>
+      <div class="stat-pill"><div class="lbl">Active Batches</div><div class="val" id="statBatches">--</div></div>
+      <div class="stat-pill"><div class="lbl">Total Faculty</div><div class="val" id="statFaculty">--</div></div>
+      <div class="stat-pill"><div class="lbl">Active Clashes</div><div class="val" id="statClashes">--</div></div>
     </div>
 
     <!-- Desktop Quick Actions -->
     <div class="actions-grid desktop-actions">
-      <button class="action-btn btn-primary" onclick="runCreateNewSheet(this)">
-        <span class="title">&#128640; 1-Click: New Sheet (Next Week)</span>
-        <span class="sub">Nayi sheet banaye + dates +7 + auto-schedule</span>
+      <button class="action-btn is-primary" onclick="runCreateNewSheet(this)">
+        <div class="act-chip chip-warm">&#128640;</div>
+        <div class="act-text">
+          <span class="title">New Sheet (Next Week)</span>
+          <span class="sub">1-click copy + dates +7 + clash-free schedule</span>
+        </div>
       </button>
-      <button class="action-btn btn-navy" onclick="runAutoSchedule(this)">
-        <span class="title">&#9889; Auto-Schedule Current Sheet</span>
-        <span class="sub">Batch Detail + Bandwidth se clash-free schedule</span>
+      <button class="action-btn" onclick="runAutoSchedule(this)">
+        <div class="act-chip chip-navy">&#9889;</div>
+        <div class="act-text">
+          <span class="title">Auto-Schedule Current</span>
+          <span class="sub">Batch Detail + max 3 late/week rule</span>
+        </div>
       </button>
-      <button class="action-btn btn-cool" onclick="switchTab('avail')">
-        <span class="title">&#128105;&#8205;&#127979; Faculty Availability</span>
-        <span class="sub">Dekhein kaun si faculty kis time FREE hai</span>
+      <button class="action-btn" onclick="switchTab('avail')">
+        <div class="act-chip chip-teal">&#128105;&#8205;&#127979;</div>
+        <div class="act-text">
+          <span class="title">Faculty Availability</span>
+          <span class="sub">Time-slot wise FREE / Busy overview</span>
+        </div>
       </button>
-      <button class="action-btn btn-outline" onclick="runShiftDates(this)">
-        <span class="title">&#128197; Shift Weekly Dates (+7 Days)</span>
-        <span class="sub">Planner & Grid dates aage badhayein</span>
+      <button class="action-btn" onclick="runShiftDates(this)">
+        <div class="act-chip chip-slate">&#128197;</div>
+        <div class="act-text">
+          <span class="title">Shift Weekly Dates (+7)</span>
+          <span class="sub">Archive current week &amp; shift dates ahead</span>
+        </div>
       </button>
     </div>
 
-    <!-- Desktop Tabs -->
+    <!-- Desktop Segmented Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" id="tabBtnBatch" onclick="switchTab('batch')">&#128197; Schedule & Edit</button>
-      <button class="tab-btn" id="tabBtnAvail" onclick="switchTab('avail')">&#128105;&#8205;&#127979; Faculty Availability</button>
-      <button class="tab-btn" id="tabBtnHistory" onclick="switchTab('history')">&#128220; Past & Date History</button>
-      <button class="tab-btn" id="tabBtnLeaves" onclick="switchTab('leaves')">&#127958; Leaves</button>
-      <button class="tab-btn" id="tabBtnActions" onclick="switchTab('actions')">&#9889; Tools</button>
+      <button class="tab-btn active" id="tabBtnBatch" onclick="switchTab('batch')">Schedule &amp; Edit</button>
+      <button class="tab-btn" id="tabBtnAvail" onclick="switchTab('avail')">Faculty Availability</button>
+      <button class="tab-btn" id="tabBtnHistory" onclick="switchTab('history')">Past &amp; Date History</button>
+      <button class="tab-btn" id="tabBtnLeaves" onclick="switchTab('leaves')">Teacher Leaves</button>
+      <button class="tab-btn" id="tabBtnActions" onclick="switchTab('actions')">Tools</button>
     </div>
 
     <!-- Panel 1: Batch Scheduling & Editing -->
     <div class="panel" id="panelBatch">
       <div class="panel-header">
-        <h2>Batch Schedule & Live Editing</h2>
+        <h2>Batch Schedule &amp; Live Editing</h2>
         <div class="controls">
-          <select id="batchSelect" style="flex:2;min-width:200px;" onchange="loadBatchData()"></select>
-          <select id="batchDateFilter" style="flex:1;min-width:140px;" onchange="renderBatchScheduleRows()">
+          <select id="batchSelect" style="flex:2;min-width:210px;" onchange="loadBatchData()"></select>
+          <select id="batchDateFilter" style="flex:1;min-width:150px;" onchange="renderBatchScheduleRows()">
             <option value="">All Dates</option>
           </select>
         </div>
@@ -425,7 +547,7 @@
 
       <div class="split-grid">
         <div>
-          <h3 style="font-size:13px;color:var(--navy);margin-bottom:8px;">Assigned Teachers</h3>
+          <div class="section-sub">Assigned Faculty</div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Subject</th><th>Teacher</th><th>Code</th></tr></thead>
@@ -435,10 +557,10 @@
         </div>
 
         <div>
-          <h3 style="font-size:13px;color:var(--navy);margin-bottom:8px;">Weekly Slots (Tap Subject to Schedule/Change)</h3>
+          <div class="section-sub">Weekly Slots (Select Subject to Schedule)</div>
           <div class="table-wrap desktop-table">
             <table>
-              <thead><tr><th>Date</th><th>Day</th><th>Time</th><th>Subject (Edit)</th><th>Code</th><th>Status</th></tr></thead>
+              <thead><tr><th>Date</th><th>Day</th><th>Time</th><th>Subject</th><th>Code</th><th>Status</th></tr></thead>
               <tbody id="batchSchedBody"></tbody>
             </table>
           </div>
@@ -450,10 +572,10 @@
     <!-- Panel 2: Faculty Availability -->
     <div class="panel hidden" id="panelAvail">
       <div class="panel-header">
-        <h2>Faculty Free-Time & Availability</h2>
+        <h2>Faculty Free-Time &amp; Availability</h2>
         <div class="controls">
           <select id="availDate" onchange="loadAvailability()"></select>
-          <input type="text" id="availSearch" placeholder="Search teacher or subject..." oninput="filterAvailTable()" style="flex:1;min-width:160px;" />
+          <input type="text" id="availSearch" placeholder="Search teacher or subject..." oninput="filterAvailTable()" style="flex:1;min-width:180px;" />
         </div>
       </div>
 
@@ -479,20 +601,20 @@
         <div class="controls">
           <select id="historyDateSelect" onchange="onHistorySelectChange()"></select>
           <input type="date" id="historyDatePick" onchange="onHistoryPickerChange()" title="Pick any calendar date" />
-          <input type="text" id="historySearch" placeholder="Filter batch, teacher, subject..." oninput="filterHistoryTable()" style="flex:1;min-width:160px;" />
+          <input type="text" id="historySearch" placeholder="Filter batch, teacher, subject..." oninput="filterHistoryTable()" style="flex:1;min-width:170px;" />
         </div>
       </div>
 
-      <div class="stats-row" style="margin-bottom:12px;">
-        <div class="stat-pill"><div class="val" id="hStatTotal">--</div><div class="lbl">Classes on Date</div></div>
-        <div class="stat-pill"><div class="val" id="hStatTeachers">--</div><div class="lbl">Teachers Active</div></div>
-        <div class="stat-pill"><div class="val" id="hStatBatches">--</div><div class="lbl">Batches</div></div>
-        <div class="stat-pill"><div class="val" id="hStatExtra">--</div><div class="lbl">Extra Classes</div></div>
+      <div class="stats-row" style="margin-bottom:14px;">
+        <div class="stat-pill"><div class="lbl">Classes on Date</div><div class="val" id="hStatTotal">--</div></div>
+        <div class="stat-pill"><div class="lbl">Active Teachers</div><div class="val" id="hStatTeachers">--</div></div>
+        <div class="stat-pill"><div class="lbl">Batches</div><div class="val" id="hStatBatches">--</div></div>
+        <div class="stat-pill"><div class="lbl">Extra Classes</div><div class="val" id="hStatExtra">--</div></div>
       </div>
 
       <div class="table-wrap desktop-table">
         <table>
-          <thead><tr><th>Time Slot</th><th>Batch</th><th>Subject &amp; Teacher</th><th>Code</th><th>Studio</th><th>Tab / Source</th></tr></thead>
+          <thead><tr><th>Time Slot</th><th>Batch</th><th>Subject &amp; Teacher</th><th>Code</th><th>Studio</th><th>Source</th></tr></thead>
           <tbody id="historyBody"></tbody>
         </table>
       </div>
@@ -505,10 +627,10 @@
         <h2>Teacher Leave Manager</h2>
       </div>
       <div class="controls" style="margin-bottom:14px;">
-        <select id="leaveCode" style="flex:1;min-width:130px;"></select>
-        <input type="date" id="leaveDate" style="flex:1;min-width:135px;" />
+        <select id="leaveCode" style="flex:1;min-width:140px;"></select>
+        <input type="date" id="leaveDate" style="flex:1;min-width:140px;" />
         <input type="text" id="leaveNote" placeholder="Reason (optional)" style="flex:1.2;min-width:140px;" />
-        <button class="action-btn btn-primary" style="padding:9px 16px;" onclick="submitLeave(this)">+ Add Leave</button>
+        <button class="btn-primary-solid" onclick="submitLeave(this)">+ Add Leave</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -518,25 +640,37 @@
       </div>
     </div>
 
-    <!-- Panel 4: Tools (especially handy on Mobile) -->
+    <!-- Panel 4: Tools -->
     <div class="panel hidden" id="panelActions">
       <div class="panel-header"><h2>Weekly Automation Tools</h2></div>
       <div class="actions-grid">
-        <button class="action-btn btn-primary" onclick="runCreateNewSheet(this)">
-          <span class="title">&#128640; 1-Click: New Sheet (Next Week)</span>
-          <span class="sub">Nayi sheet banaye + dates +7 + auto-schedule</span>
+        <button class="action-btn is-primary" onclick="runCreateNewSheet(this)">
+          <div class="act-chip chip-warm">&#128640;</div>
+          <div class="act-text">
+            <span class="title">New Sheet (Next Week)</span>
+            <span class="sub">1-click copy + dates +7 + auto-schedule</span>
+          </div>
         </button>
-        <button class="action-btn btn-navy" onclick="runAutoSchedule(this)">
-          <span class="title">&#9889; Auto-Schedule Current Sheet</span>
-          <span class="sub">Batch Detail + Max 3 late/week + clash-free</span>
+        <button class="action-btn" onclick="runAutoSchedule(this)">
+          <div class="act-chip chip-navy">&#9889;</div>
+          <div class="act-text">
+            <span class="title">Auto-Schedule Current</span>
+            <span class="sub">Batch Detail + max 3 late/week rule</span>
+          </div>
         </button>
-        <button class="action-btn btn-cool" onclick="runShiftDates(this)">
-          <span class="title">&#128197; Shift Weekly Dates (+7 Days)</span>
-          <span class="sub">Planner aur Grid dates shift karein</span>
+        <button class="action-btn" onclick="runShiftDates(this)">
+          <div class="act-chip chip-teal">&#128197;</div>
+          <div class="act-text">
+            <span class="title">Shift Weekly Dates (+7)</span>
+            <span class="sub">Archive current week &amp; shift dates ahead</span>
+          </div>
         </button>
-        <button class="action-btn btn-outline" onclick="runClearSubjects(this)">
-          <span class="title">&#129529; Reset / Clear Week</span>
-          <span class="sub">Schedule Planner ke subjects clear karein</span>
+        <button class="action-btn" onclick="runClearSubjects(this)">
+          <div class="act-chip chip-slate">&#129529;</div>
+          <div class="act-text">
+            <span class="title">Reset / Clear Week</span>
+            <span class="sub">Archive &amp; clear Schedule Planner subjects</span>
+          </div>
         </button>
       </div>
     </div>
@@ -553,17 +687,17 @@
     </div>
   </nav>
 
-  <!-- Settings Modal for Standalone PWA -->
+  <!-- Settings Modal -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal-card">
-      <h3>Connect Your Google Sheet</h3>
-      <p>Apps Script mein <strong>Deploy &gt; New deployment &gt; Web app</strong> se jo URL mile, wo yahan paste karein. Uske baad mobile app directly aapki live Google Sheet mein scheduling karega.</p>
+      <h3>Connect Google Sheet</h3>
+      <p>Apps Script mein <strong>Deploy &gt; New deployment &gt; Web app</strong> (Who has access: <strong>Anyone</strong>) se mila <code>/exec</code> URL paste karein.</p>
       <input type="url" id="apiUrlInput" class="full-w" placeholder="https://script.google.com/macros/s/.../exec" />
       <div id="testResult" style="font-size:12px;margin-top:8px;color:var(--muted);"></div>
       <div class="modal-actions">
         <button class="icon-btn" onclick="testConnection()">Test URL</button>
         <button class="icon-btn" onclick="closeSettings()">Cancel</button>
-        <button class="action-btn btn-primary" style="padding:8px 16px;" onclick="saveSettings()">Save & Connect</button>
+        <button class="btn-primary-solid" onclick="saveSettings()">Save &amp; Connect</button>
       </div>
     </div>
   </div>
@@ -633,18 +767,32 @@
       document.getElementById('testResult').textContent = '';
       document.getElementById('settingsModal').style.display = 'flex';
     }
+    function closeSettings() {
+      document.getElementById('settingsModal').style.display = 'none';
+    }
+    function normalizeApiUrl(u) {
+      let url = String(u || '').trim();
+      url = url.replace(/https:\/\/script\.google\.com\/a\/macros\/[^/]+\/s\//i, 'https://script.google.com/macros/s/');
+      return url;
+    }
     async function testConnection() {
       const raw = document.getElementById('apiUrlInput').value.trim();
       const box = document.getElementById('testResult');
       if (!raw) { box.textContent = 'Please paste a /exec URL first.'; return; }
+      if (raw.includes('docs.google.com/spreadsheets')) {
+        box.style.color = '#DC2626';
+        box.textContent = 'Paste the Apps Script /exec URL (Deploy > Web app), not the Google Sheet URL.';
+        return;
+      }
       const url = normalizeApiUrl(raw);
+      box.style.color = 'var(--muted)';
       box.textContent = 'Testing connection...';
       try {
         const res = await fetch(`${url}?action=init`, { redirect: 'follow' });
         const txt = await res.text();
         try {
           const j = JSON.parse(txt);
-          box.style.color = '#16A34A';
+          box.style.color = '#10B981';
           box.textContent = `Connected! Found ${j.stats ? j.stats.scheduledCount : 0} classes & ${j.batches ? j.batches.length : 0} batches.`;
         } catch (err) {
           box.style.color = '#DC2626';
@@ -655,15 +803,6 @@
         box.textContent = 'Blocked (' + e.message + '). Ensure Deploy > Who has access = Anyone.';
       }
     }
-    function closeSettings() {
-      document.getElementById('settingsModal').style.display = 'none';
-    }
-    function normalizeApiUrl(u) {
-      let url = String(u || '').trim();
-      url = url.replace(/https:\/\/script\.google\.com\/a\/macros\/[^/]+\/s\//i, 'https://script.google.com/macros/s/');
-      return url;
-    }
-
     function saveSettings() {
       const raw = document.getElementById('apiUrlInput').value.trim();
       if (raw && raw.includes('docs.google.com/spreadsheets')) {
@@ -829,7 +968,7 @@
           <div class="m-card-top">
             <div>
               <div class="m-card-title">${s.date} (${s.day})</div>
-              <div class="m-card-sub">&#128338; ${s.timeSlot || 'No slot'}</div>
+              <div class="m-card-sub">${s.timeSlot || 'No slot'}</div>
             </div>
             ${s.clash ? `<span class="badge ${s.clash === 'OK' ? 'badge-free' : 'badge-busy'}">${s.clash}</span>` : ''}
           </div>
@@ -881,7 +1020,7 @@
             ? `<td><span class="badge badge-free">FREE</span></td>`
             : `<td><span class="badge badge-busy" title="${s}">${s}</span></td>`
           ).join('')}
-          <td><strong style="color:var(--navy)">${r.freeSlots}/5</strong></td>
+          <td><strong style="color:var(--text)">${r.freeSlots}/5</strong></td>
         </tr>
       `).join('');
 
@@ -956,8 +1095,8 @@
             <div class="m-card-title">${r.subject}</div>
             ${r.code ? `<span class="badge badge-code">${r.code}</span>` : ''}
           </div>
-          <div class="m-card-sub">&#128218; ${r.batch}</div>
-          <div class="m-card-sub" style="margin-top:4px;">&#128338; ${r.timeSlot || '-'} &nbsp;|&nbsp; Studio: ${r.studio || '-'} &nbsp;|&nbsp; ${r.source}</div>
+          <div class="m-card-sub">${r.batch}</div>
+          <div class="m-card-sub" style="margin-top:4px;">${r.timeSlot || '-'} &middot; Studio: ${r.studio || '-'} &middot; ${r.source}</div>
         </div>
       `).join('');
     }

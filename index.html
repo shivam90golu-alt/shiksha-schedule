@@ -584,8 +584,19 @@
     function closeSettings() {
       document.getElementById('settingsModal').style.display = 'none';
     }
+    function normalizeApiUrl(u) {
+      let url = String(u || '').trim();
+      url = url.replace(/https:\/\/script\.google\.com\/a\/macros\/[^/]+\/s\//i, 'https://script.google.com/macros/s/');
+      return url;
+    }
+
     function saveSettings() {
-      apiUrl = document.getElementById('apiUrlInput').value.trim();
+      const raw = document.getElementById('apiUrlInput').value.trim();
+      if (raw && raw.includes('docs.google.com/spreadsheets')) {
+        showToast('Paste Apps Script /exec URL (Deploy > Web app), not Sheet URL!');
+        return;
+      }
+      apiUrl = normalizeApiUrl(raw);
       localStorage.setItem('sn_api_url', apiUrl);
       closeSettings();
       showToast('Connected! Syncing sheet...');
@@ -606,9 +617,15 @@
           else if (action === 'history') runner.getDateHistory(params.date);
         });
       }
+      apiUrl = normalizeApiUrl(apiUrl);
       const qs = new URLSearchParams({ action, ...params }).toString();
-      const res = await fetch(`${apiUrl}?${qs}`);
-      return await res.json();
+      const res = await fetch(`${apiUrl}?${qs}`, { redirect: 'follow' });
+      const txt = await res.text();
+      try {
+        return JSON.parse(txt);
+      } catch (err) {
+        throw new Error('Update Code.gs & Deploy New Version (Who has access: Anyone)');
+      }
     }
 
     async function callApiPost(action, payload = {}) {
@@ -624,12 +641,15 @@
           else if (action === 'removeLeave') runner.removeTeacherLeave(payload.rowNum);
         });
       }
+      apiUrl = normalizeApiUrl(apiUrl);
       const res = await fetch(apiUrl, {
         method: 'POST',
+        redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action, ...payload })
       });
-      return await res.json();
+      const txt = await res.text();
+      return JSON.parse(txt);
     }
 
     async function init() {
@@ -652,7 +672,7 @@
         const data = await callApiGet('init');
         populateInit(data);
       } catch (e) {
-        showToast('Sync error: Check sheet connection in \u2699');
+        showToast('Sync error: ' + (e && e.message ? e.message : 'Check \u2699'));
       }
     }
 

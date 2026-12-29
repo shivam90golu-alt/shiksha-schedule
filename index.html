@@ -23,7 +23,35 @@
       --free-text: #166534;
       --busy-bg: #FEE2E2;
       --busy-text: #991B1B;
+      --row-hover: #F8FAFC;
+      --card-sub: #FAFCFF;
+      --code-bg: #E0E7FF;
+      --bnav-active: #EFF6FF;
     }
+
+    body.dark {
+      --navy: #93C5FD;
+      --navy-dark: #060B16;
+      --bg: #0B1120;
+      --card: #131C31;
+      --border: #24324B;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+      --free-bg: #064E3B;
+      --free-text: #6EE7B7;
+      --busy-bg: #7F1D1D;
+      --busy-text: #FCA5A5;
+      --row-hover: #1A2642;
+      --card-sub: #0F172A;
+      --code-bg: #1E3A8A;
+      --bnav-active: #1E293B;
+    }
+
+    body.dark thead th { background: #1E293B; color: #F8FAFC; }
+    body.dark .tab-btn.active { background: #2563EB; color: #FFF; }
+    body.dark .btn-navy { background: #1E3A8A; }
+    body.dark select, body.dark input { background: #0F172A; color: #E2E8F0; border-color: #334155; }
+    body.dark .m-slot-pill { background: #131C31; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 76px; }
@@ -177,7 +205,10 @@
       z-index: 2;
     }
     tbody td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tbody tr:hover { background: #F8FAFC; }
+    tbody tr:hover { background: var(--row-hover); }
+    .badge-code { background: var(--code-bg); color: var(--navy); }
+    .bnav-btn.active { color: var(--navy); background: var(--bnav-active); }
+    .m-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--card-sub); }
 
     .slot-select {
       padding: 6px 8px;
@@ -324,12 +355,13 @@
       </svg>
       <div class="brand-title">
         <h1>SHIKSHA NATION</h1>
-        <p>Mobile & Web Schedule App</p>
+        <p>Mobile & Web Schedule App &middot; v6</p>
       </div>
     </div>
 
     <div class="header-right">
-      <button class="install-btn" id="installBtn" onclick="installApp()">&#11015; Install App</button>
+      <button class="install-btn" id="installBtn" onclick="installApp()">&#11015; Install</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Day / Night Mode">&#127769; Night</button>
       <button class="icon-btn" onclick="init()" title="Refresh">&#8635; Sync</button>
       <button class="icon-btn" id="settingsBtn" onclick="openSettings()" title="Connect Sheet URL">&#9881;</button>
     </div>
@@ -384,7 +416,10 @@
       <div class="panel-header">
         <h2>Batch Schedule & Live Editing</h2>
         <div class="controls">
-          <select id="batchSelect" class="full-w" onchange="loadBatchData()"></select>
+          <select id="batchSelect" style="flex:2;min-width:200px;" onchange="loadBatchData()"></select>
+          <select id="batchDateFilter" style="flex:1;min-width:140px;" onchange="renderBatchScheduleRows()">
+            <option value="">All Dates</option>
+          </select>
         </div>
       </div>
 
@@ -524,7 +559,9 @@
       <h3>Connect Your Google Sheet</h3>
       <p>Apps Script mein <strong>Deploy &gt; New deployment &gt; Web app</strong> se jo URL mile, wo yahan paste karein. Uske baad mobile app directly aapki live Google Sheet mein scheduling karega.</p>
       <input type="url" id="apiUrlInput" class="full-w" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div id="testResult" style="font-size:12px;margin-top:8px;color:var(--muted);"></div>
       <div class="modal-actions">
+        <button class="icon-btn" onclick="testConnection()">Test URL</button>
         <button class="icon-btn" onclick="closeSettings()">Cancel</button>
         <button class="action-btn btn-primary" style="padding:8px 16px;" onclick="saveSettings()">Save & Connect</button>
       </div>
@@ -538,7 +575,21 @@
     let apiUrl = localStorage.getItem('sn_api_url') || '';
     let availCache = [];
     let historyCache = [];
+    let batchSchedCache = null;
     let deferredPrompt = null;
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.body.classList.toggle('dark', isDark);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.innerHTML = isDark ? '&#9728; Day' : '&#127769; Night';
+    }
+    function toggleTheme() {
+      const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+      localStorage.setItem('sn_theme', next);
+      applyTheme(next);
+    }
+    applyTheme(localStorage.getItem('sn_theme') || 'light');
 
     if (isGAS) {
       document.getElementById('settingsBtn').style.display = 'none';
@@ -579,7 +630,30 @@
 
     function openSettings() {
       document.getElementById('apiUrlInput').value = apiUrl;
+      document.getElementById('testResult').textContent = '';
       document.getElementById('settingsModal').style.display = 'flex';
+    }
+    async function testConnection() {
+      const raw = document.getElementById('apiUrlInput').value.trim();
+      const box = document.getElementById('testResult');
+      if (!raw) { box.textContent = 'Please paste a /exec URL first.'; return; }
+      const url = normalizeApiUrl(raw);
+      box.textContent = 'Testing connection...';
+      try {
+        const res = await fetch(`${url}?action=init`, { redirect: 'follow' });
+        const txt = await res.text();
+        try {
+          const j = JSON.parse(txt);
+          box.style.color = '#16A34A';
+          box.textContent = `Connected! Found ${j.stats ? j.stats.scheduledCount : 0} classes & ${j.batches ? j.batches.length : 0} batches.`;
+        } catch (err) {
+          box.style.color = '#DC2626';
+          box.textContent = 'Apps Script returned HTML instead of JSON. Update Code.gs & Deploy New Version (Anyone).';
+        }
+      } catch (e) {
+        box.style.color = '#DC2626';
+        box.textContent = 'Blocked (' + e.message + '). Ensure Deploy > Who has access = Anyone.';
+      }
     }
     function closeSettings() {
       document.getElementById('settingsModal').style.display = 'none';
@@ -713,9 +787,26 @@
       const b = document.getElementById('batchSelect').value;
       if (!b) return;
       const res = await callApiGet('batch', { batch: b });
+      batchSchedCache = res;
       document.getElementById('batchTeachersBody').innerHTML = res.teachers.map(t => `
         <tr><td><strong>${t.subject}</strong></td><td>${t.teacher}</td><td><span class="badge badge-code">${t.code}</span></td></tr>
       `).join('');
+
+      const df = document.getElementById('batchDateFilter');
+      const prevDate = df.value;
+      const uniqDates = [];
+      (res.schedule || []).forEach(s => { if (s.date && !uniqDates.includes(s.date)) uniqDates.push(s.date); });
+      df.innerHTML = '<option value="">All Dates</option>' + uniqDates.map(d => `<option value="${d}">${d}</option>`).join('');
+      if (prevDate && uniqDates.includes(prevDate)) df.value = prevDate;
+
+      renderBatchScheduleRows();
+    }
+
+    function renderBatchScheduleRows() {
+      const res = batchSchedCache;
+      if (!res) return;
+      const dateFilter = document.getElementById('batchDateFilter').value;
+      const rows = dateFilter ? (res.schedule || []).filter(s => s.date === dateFilter) : (res.schedule || []);
 
       const subjOptions = [''].concat(res.teachers.map(t => t.subject));
       const buildOptions = (selected) => subjOptions.map(sub => {
@@ -724,7 +815,7 @@
         return `<option value="${sub}" ${sub === selected ? 'selected' : ''}>${label}</option>`;
       }).join('');
 
-      document.getElementById('batchSchedBody').innerHTML = res.schedule.map(s => `
+      document.getElementById('batchSchedBody').innerHTML = rows.map(s => `
         <tr>
           <td>${s.date}</td><td>${s.day}</td><td>${s.timeSlot}</td>
           <td><select class="slot-select" onchange="onSlotChange(${s.rowNum}, this.value)">${buildOptions(s.subject)}</select></td>
@@ -733,7 +824,7 @@
         </tr>
       `).join('');
 
-      document.getElementById('batchSchedCards').innerHTML = res.schedule.map(s => `
+      document.getElementById('batchSchedCards').innerHTML = rows.map(s => `
         <div class="m-card">
           <div class="m-card-top">
             <div>

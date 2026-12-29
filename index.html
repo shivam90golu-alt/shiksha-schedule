@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14365D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shiksha Nation" />
+  <title>Shiksha Nation â€” Schedule App</title>
+  <style>
+    :root {
+      --navy: #14365D;
+      --navy-dark: #0D2540;
+      --bg: #F4F7FB;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #1E293B;
+      --muted: #64748B;
+      --grad-warm: linear-gradient(135deg, #FF7A18 0%, #E63B8C 52%, #4E74E8 100%);
+      --grad-cool: linear-gradient(135deg, #12C932 0%, #00B8D9 100%);
+      --free-bg: #DCFCE7;
+      --free-text: #166534;
+      --busy-bg: #FEE2E2;
+      --busy-text: #991B1B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 76px; }
+
+    .brand-bar { height: 4px; background: var(--grad-warm); width: 100%; position: sticky; top: 0; z-index: 40; }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 4px;
+      z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title h1 { font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: 0.4px; }
+    .brand-title p { font-size: 11px; color: var(--muted); }
+
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .install-btn {
+      background: var(--grad-cool);
+      color: #FFF;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 14px 14px 24px; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-pill .val { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .stat-pill .lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .action-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 15px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: 0 2px 8px rgba(20, 54, 93, 0.06);
+    }
+    .action-btn:active { transform: scale(0.98); }
+    .action-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-primary { background: var(--grad-warm); color: #FFF; }
+    .btn-cool { background: var(--grad-cool); color: #FFF; }
+    .btn-navy { background: var(--navy); color: #FFF; }
+    .btn-outline { background: var(--card); color: var(--navy); border: 1.5px solid var(--border); }
+
+    .action-btn .title { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .action-btn .sub { font-size: 11px; opacity: 0.9; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 8px; overflow-x: auto; }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--navy); color: #FFF; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(20, 54, 93, 0.04);
+      margin-bottom: 14px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel-header h2 { font-size: 15px; font-weight: 800; color: var(--navy); }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; }
+
+    select, input[type="text"], input[type="date"], input[type="url"] {
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      color: var(--navy);
+      font-weight: 600;
+      background: #FFF;
+      outline: none;
+      max-width: 100%;
+    }
+    select:focus, input:focus { border-color: #4E74E8; }
+    .full-w { width: 100%; }
+
+    .table-wrap { overflow-x: auto; max-height: 430px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--navy);
+      color: #FFF;
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    tbody td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:hover { background: #F8FAFC; }
+
+    .slot-select {
+      padding: 6px 8px;
+      font-size: 12px;
+      border-radius: 7px;
+      border: 1.5px solid #CBD5E1;
+      min-width: 125px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-free { background: var(--free-bg); color: var(--free-text); }
+    .badge-busy { background: var(--busy-bg); color: var(--busy-text); max-width: 155px; overflow: hidden; text-overflow: ellipsis; }
+    .badge-code { background: #E0E7FF; color: var(--navy); }
+
+    .split-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 14px; }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(20, 54, 93, 0.08);
+    }
+    .bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+    .bnav-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .bnav-btn .ico { font-size: 17px; }
+    .bnav-btn.active { color: var(--navy); background: #EFF6FF; }
+
+    /* Mobile Slot Cards */
+    .mobile-cards { display: none; flex-direction: column; gap: 10px; }
+    .m-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #FAFCFF;
+    }
+    .m-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .m-card-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+    .m-card-sub { font-size: 11.5px; color: var(--muted); }
+    .m-slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
+    .m-slot-pill { background: #FFF; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 11px; }
+    .m-slot-pill .t { color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 37, 64, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    }
+    .modal-card h3 { font-size: 15px; color: var(--navy); margin-bottom: 8px; }
+    .modal-card p { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+
+    #toast {
+      position: fixed;
+      bottom: 78px;
+      right: 14px;
+      left: 14px;
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--navy-dark);
+      color: #FFF;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      display: none;
+      z-index: 99;
+      border-left: 4px solid #12E018;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .tabs, .desktop-actions { display: none; }
+      .bottom-nav { display: block; }
+      .split-grid { grid-template-columns: 1fr; }
+      .desktop-table { display: none; }
+      .mobile-cards { display: flex; }
+      header { padding: 10px 14px; }
+      .brand-title h1 { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="brand-bar"></div>
+
+  <header>
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="topGrad" x1="8" y1="12" x2="54" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF7A18"/>
+            <stop offset="52%" stop-color="#E63B8C"/>
+            <stop offset="100%" stop-color="#4E74E8"/>
+          </linearGradient>
+          <linearGradient id="botGrad" x1="10" y1="34" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#12E018"/>
+            <stop offset="100%" stop-color="#00C9E4"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 11C12 11 10 15 12 19L16 25L44 33C49 34 53 31 52 26C51 22 48 20 44 19L22 12C20 11.3 18 11 16 11Z" fill="url(#topGrad)"/>
+        <path d="M12 31C11 36 14 40 19 41L41 48C46 50 51 47 51 42C51 38 48 35 44 34L12 31Z" fill="url(#botGrad)"/>
+      </svg>
+      <div class="brand-title">
+        <h1>SHIKSHA NATION</h1>
+        <p>Mobile & Web Schedule App</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="install-btn" id="installBtn" onclick="installApp()">â¬‡ Install App</button>
+      <button class="icon-btn" onclick="init()" title="Refresh">â†» Sync</button>
+      <button class="icon-btn" id="settingsBtn" onclick="openSettings()" title="Connect Sheet URL">âš™</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="connectBanner" class="panel hidden" style="background:#FFFBEB;border-color:#FDE68A;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div style="font-size:12.5px;color:#92400E;font-weight:600;">
+        ðŸ”— Google Sheet abhi connected nahi hai. Live scheduling ke liye apna Apps Script Web App URL connect karein.
+      </div>
+      <button class="action-btn btn-primary" style="padding:7px 14px;" onclick="openSettings()">Connect Sheet URL</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-pill"><div class="val" id="statScheduled">--</div><div class="lbl">Scheduled</div></div>
+      <div class="stat-pill"><div class="val" id="statBatches">--</div><div class="lbl">Batches</div></div>
+      <div class="stat-pill"><div class="val" id="statFaculty">--</div><div class="lbl">Faculty</div></div>
+      <div class="stat-pill"><div class="val" id="statClashes">--</div><div class="lbl">Clashes</div></div>
+    </div>
+
+    <!-- Desktop Quick Actions -->
+    <div class="actions-grid desktop-actions">
+      <button class="action-btn btn-primary" onclick="runCreateNewSheet(this)">
+        <span class="title">ðŸš€ 1-Click: New Sheet (Next Week)</span>
+        <span class="sub">Nayi sheet banaye + dates +7 + auto-schedule</span>
+      </button>
+      <button class="action-btn btn-navy" onclick="runAutoSchedule(this)">
+        <span class="title">âš¡ Auto-Schedule Current Sheet</span>
+        <span class="sub">Batch Detail + Bandwidth se clash-free schedule</span>
+      </button>
+      <button class="action-btn btn-cool" onclick="switchTab('avail')">
+        <span class="title">ðŸ‘©â€ðŸ« Faculty Availability</span>
+        <span class="sub">Dekhein kaun si faculty kis time FREE hai</span>
+      </button>
+      <button class="action-btn btn-outline" onclick="runShiftDates(this)">
+        <span class="title">ðŸ“… Shift Weekly Dates (+7 Days)</span>
+        <span class="sub">Planner & Grid dates aage badhayein</span>
+      </button>
+    </div>
+
+    <!-- Desktop Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tabBtnBatch" onclick="switchTab('batch')">ðŸ“… Schedule & Edit</button>
+      <button class="tab-btn" id="tabBtnAvail" onclick="switchTab('avail')">ðŸ‘©â€ðŸ« Faculty Availability</button>
+      <button class="tab-btn" id="tabBtnHistory" onclick="switchTab('history')">ðŸ“œ Past & Date History</button>
+      <button class="tab-btn" id="tabBtnLeaves" onclick="switchTab('leaves')">ðŸ– Leaves</button>
+      <button class="tab-btn" id="tabBtnActions" onclick="switchTab('actions')">âš¡ Tools</button>
+    </div>
+
+    <!-- Panel 1: Batch Scheduling & Editing -->
+    <div class="panel" id="panelBatch">
+      <div class="panel-header">
+        <h2>Batch Schedule & Live Editing</h2>
+        <div class="controls">
+          <select id="batchSelect" class="full-w" onchange="loadBatchData()"></select>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <h3 style="font-size:13px;color:var(--navy);margin-bottom:8px;">Assigned Teachers</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Subject</th><th>Teacher</th><th>Code</th></tr></thead>
+              <tbody id="batchTeachersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:13px;color:var(--navy);margin-bottom:8px;">Weekly Slots (Tap Subject to Schedule/Change)</h3>
+          <div class="table-wrap desktop-table">
+            <table>
+              <thead><tr><th>Date</th><th>Day</th><th>Time</th><th>Subject (Edit)</th><th>Code</th><th>Status</th></tr></thead>
+              <tbody id="batchSchedBody"></tbody>
+            </table>
+          </div>
+          <div class="mobile-cards" id="batchSchedCards"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Faculty Availability -->
+    <div class="panel hidden" id="panelAvail">
+      <div class="panel-header">
+        <h2>Faculty Free-Time & Availability</h2>
+        <div class="controls">
+          <select id="availDate" onchange="loadAvailability()"></select>
+          <input type="text" id="availSearch" placeholder="Search teacher or subject..." oninput="filterAvailTable()" style="flex:1;min-width:160px;" />
+        </div>
+      </div>
+
+      <div class="table-wrap desktop-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th><th>Faculty Name</th><th>Subject</th>
+              <th>4:30-5:20</th><th>5:30-6:20</th><th>6:30-7:20</th><th>7:30-8:20</th><th>8:30-9:20</th>
+              <th>Free</th>
+            </tr>
+          </thead>
+          <tbody id="availBody"></tbody>
+        </table>
+      </div>
+      <div class="mobile-cards" id="availCards"></div>
+    </div>
+
+    <!-- Panel 2B: Past & Date-Wise Class History -->
+    <div class="panel hidden" id="panelHistory">
+      <div class="panel-header">
+        <h2>Date-Wise Class History (Past &amp; Upcoming)</h2>
+        <div class="controls">
+          <select id="historyDateSelect" onchange="onHistorySelectChange()"></select>
+          <input type="date" id="historyDatePick" onchange="onHistoryPickerChange()" title="Pick any calendar date" />
+          <input type="text" id="historySearch" placeholder="Filter batch, teacher, subject..." oninput="filterHistoryTable()" style="flex:1;min-width:160px;" />
+        </div>
+      </div>
+
+      <div class="stats-row" style="margin-bottom:12px;">
+        <div class="stat-pill"><div class="val" id="hStatTotal">--</div><div class="lbl">Classes on Date</div></div>
+        <div class="stat-pill"><div class="val" id="hStatTeachers">--</div><div class="lbl">Teachers Active</div></div>
+        <div class="stat-pill"><div class="val" id="hStatBatches">--</div><div class="lbl">Batches</div></div>
+        <div class="stat-pill"><div class="val" id="hStatExtra">--</div><div class="lbl">Extra Classes</div></div>
+      </div>
+
+      <div class="table-wrap desktop-table">
+        <table>
+          <thead><tr><th>Time Slot</th><th>Batch</th><th>Subject &amp; Teacher</th><th>Code</th><th>Studio</th><th>Tab / Source</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <div class="mobile-cards" id="historyCards"></div>
+    </div>
+
+    <!-- Panel 3: Teacher Leaves -->
+    <div class="panel hidden" id="panelLeaves">
+      <div class="panel-header">
+        <h2>Teacher Leave Manager</h2>
+      </div>
+      <div class="controls" style="margin-bottom:14px;">
+        <select id="leaveCode" style="flex:1;min-width:130px;"></select>
+        <input type="date" id="leaveDate" style="flex:1;min-width:135px;" />
+        <input type="text" id="leaveNote" placeholder="Reason (optional)" style="flex:1.2;min-width:140px;" />
+        <button class="action-btn btn-primary" style="padding:9px 16px;" onclick="submitLeave(this)">+ Add Leave</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Date</th><th>Note</th><th>Action</th></tr></thead>
+          <tbody id="leavesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Panel 4: Tools (especially handy on Mobile) -->
+    <div class="panel hidden" id="panelActions">
+      <div class="panel-header"><h2>Weekly Automation Tools</h2></div>
+      <div class="actions-grid">
+        <button class="action-btn btn-primary" onclick="runCreateNewSheet(this)">
+          <span class="title">ðŸš€ 1-Click: New Sheet (Next Week)</span>
+          <span class="sub">Nayi sheet banaye + dates +7 + auto-schedule</span>
+        </button>
+        <button class="action-btn btn-navy" onclick="runAutoSchedule(this)">
+          <span class="title">âš¡ Auto-Schedule Current Sheet</span>
+          <span class="sub">Batch Detail + Max 3 late/week + clash-free</span>
+        </button>
+        <button class="action-btn btn-cool" onclick="runShiftDates(this)">
+          <span class="title">ðŸ“… Shift Weekly Dates (+7 Days)</span>
+          <span class="sub">Planner aur Grid dates shift karein</span>
+        </button>
+        <button class="action-btn btn-outline" onclick="runClearSubjects(this)">
+          <span class="title">ðŸ§¹ Reset / Clear Week</span>
+          <span class="sub">Schedule Planner ke subjects clear karein</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn active" id="bnavBatch" onclick="switchTab('batch')"><span class="ico">ðŸ“…</span>Schedule</button>
+      <button class="bnav-btn" id="bnavAvail" onclick="switchTab('avail')"><span class="ico">ðŸ‘©â€ðŸ«</span>Free</button>
+      <button class="bnav-btn" id="bnavHistory" onclick="switchTab('history')"><span class="ico">ðŸ“œ</span>History</button>
+      <button class="bnav-btn" id="bnavLeaves" onclick="switchTab('leaves')"><span class="ico">ðŸ–</span>Leaves</button>
+      <button class="bnav-btn" id="bnavActions" onclick="switchTab('actions')"><span class="ico">âš¡</span>Tools</button>
+    </div>
+  </nav>
+
+  <!-- Settings Modal for Standalone PWA -->
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal-card">
+      <h3>Connect Your Google Sheet</h3>
+      <p>Apps Script mein <strong>Deploy &gt; New deployment &gt; Web app</strong> se jo URL mile, wo yahan paste karein. Uske baad mobile app directly aapki live Google Sheet mein scheduling karega.</p>
+      <input type="url" id="apiUrlInput" class="full-w" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div class="modal-actions">
+        <button class="icon-btn" onclick="closeSettings()">Cancel</button>
+        <button class="action-btn btn-primary" style="padding:8px 16px;" onclick="saveSettings()">Save & Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const isGAS = (typeof google !== 'undefined' && google.script && google.script.run);
+    let apiUrl = localStorage.getItem('sn_api_url') || '';
+    let availCache = [];
+    let historyCache = [];
+    let deferredPrompt = null;
+
+    if (isGAS) {
+      document.getElementById('settingsBtn').style.display = 'none';
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtn').style.display = 'inline-block';
+    });
+
+    function installApp() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+        document.getElementById('installBtn').style.display = 'none';
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+
+    function switchTab(tab) {
+      ['batch', 'avail', 'history', 'leaves', 'actions'].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById('panel' + cap).classList.toggle('hidden', t !== tab);
+        const tb = document.getElementById('tabBtn' + cap);
+        if (tb) tb.classList.toggle('active', t === tab);
+        const bb = document.getElementById('bnav' + cap);
+        if (bb) bb.classList.toggle('active', t === tab);
+      });
+    }
+
+    function openSettings() {
+      document.getElementById('apiUrlInput').value = apiUrl;
+      document.getElementById('settingsModal').style.display = 'flex';
+    }
+    function closeSettings() {
+      document.getElementById('settingsModal').style.display = 'none';
+    }
+    function saveSettings() {
+      apiUrl = document.getElementById('apiUrlInput').value.trim();
+      localStorage.setItem('sn_api_url', apiUrl);
+      closeSettings();
+      showToast('Connected! Syncing sheet...');
+      if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    init();
+    }
+
+    async function callApiGet(action, params = {}) {
+      if (isGAS) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+          if (action === 'init') runner.getInitData();
+          else if (action === 'avail') runner.getFacultyAvailability(params.date);
+          else if (action === 'batch') runner.getBatchSchedule(params.batch);
+          else if (action === 'leaves') runner.getLeavesData();
+          else if (action === 'history') runner.getDateHistory(params.date);
+        });
+      }
+      const qs = new URLSearchParams({ action, ...params }).toString();
+      const res = await fetch(`${apiUrl}?${qs}`);
+      return await res.json();
+    }
+
+    async function callApiPost(action, payload = {}) {
+      if (isGAS) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+          if (action === 'updateSlot') runner.updatePlannerSlot(payload.rowNum, payload.subject);
+          else if (action === 'autoSchedule') runner.generateNextWeekSchedule();
+          else if (action === 'createNewSheet') runner.createNextWeekSpreadsheet();
+          else if (action === 'shiftDates') runner.shiftWeeklyDates(payload.days || 7);
+          else if (action === 'clearWeek') runner.clearPlannerSubjects();
+          else if (action === 'addLeave') runner.addTeacherLeave(payload.code, payload.date, payload.note);
+          else if (action === 'removeLeave') runner.removeTeacherLeave(payload.rowNum);
+        });
+      }
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...payload })
+      });
+      return await res.json();
+    }
+
+    async function init() {
+      const banner = document.getElementById('connectBanner');
+      if (banner) banner.classList.toggle('hidden', isGAS || Boolean(apiUrl));
+      if (!isGAS && !apiUrl) {
+        populateInit({
+          dates: ['4 January 2027', '5 January 2027'],
+          batches: ['Class 10 | 2026 - 27 | Batch -1,4'],
+          faculty: [{ code: 'RKM', name: 'Ratan Kalra' }, { code: 'PSC', name: 'Pragati Shukla' }],
+          stats: { scheduledCount: 137, totalBatches: 34, totalFaculty: 21, clashCount: 0 }
+        });
+        renderAvailRows([
+          { code: 'RKM', name: 'Ratan Kalra', subject: 'MATHS', slots: ['Class 10 B1,4', 'FREE', 'Class 9 B2', 'FREE', 'FREE'], freeSlots: 3 },
+          { code: 'VPB', name: 'Varsha Parida', subject: 'BIOLOGY', slots: ['FREE', 'FREE', 'Class 10 B5', 'FREE', 'FREE'], freeSlots: 4 }
+        ]);
+        return;
+      }
+      try {
+        const data = await callApiGet('init');
+        populateInit(data);
+      } catch (e) {
+        showToast('Sync error: Check sheet connection in âš™');
+      }
+    }
+
+    function populateInit(data) {
+      document.getElementById('statScheduled').textContent = data.stats.scheduledCount;
+      document.getElementById('statBatches').textContent = data.stats.totalBatches;
+      document.getElementById('statFaculty').textContent = data.stats.totalFaculty;
+      document.getElementById('statClashes').textContent = data.stats.clashCount;
+
+      const allDates = (data.allDates && data.allDates.length > 0) ? data.allDates : (data.dates || []);
+      const dSel = document.getElementById('availDate');
+      const curD = dSel.value;
+      dSel.innerHTML = allDates.map(d => `<option value="${d}">${d}</option>`).join('');
+      if (curD && allDates.includes(curD)) dSel.value = curD;
+
+      const hSel = document.getElementById('historyDateSelect');
+      const curH = hSel.value;
+      hSel.innerHTML = allDates.map(d => `<option value="${d}">${d}</option>`).join('');
+      if (curH && allDates.includes(curH)) hSel.value = curH;
+
+      const bSel = document.getElementById('batchSelect');
+      const curB = bSel.value;
+      bSel.innerHTML = data.batches.map(b => `<option value="${b}">${b}</option>`).join('');
+      if (curB && data.batches.includes(curB)) bSel.value = curB;
+
+      const lSel = document.getElementById('leaveCode');
+      lSel.innerHTML = (data.faculty || []).map(f => `<option value="${f.code}">${f.code} â€” ${f.name}</option>`).join('');
+
+      if (isGAS || apiUrl) {
+        loadBatchData();
+        loadAvailability();
+        loadHistory(hSel.value);
+        loadLeaves();
+      }
+    }
+
+    async function loadBatchData() {
+      const b = document.getElementById('batchSelect').value;
+      if (!b) return;
+      const res = await callApiGet('batch', { batch: b });
+      document.getElementById('batchTeachersBody').innerHTML = res.teachers.map(t => `
+        <tr><td><strong>${t.subject}</strong></td><td>${t.teacher}</td><td><span class="badge badge-code">${t.code}</span></td></tr>
+      `).join('');
+
+      const subjOptions = [''].concat(res.teachers.map(t => t.subject));
+      const buildOptions = (selected) => subjOptions.map(sub => {
+        const t = res.teachers.find(x => x.subject === sub);
+        const label = sub ? `${sub} (${t ? t.code : ''})` : '-- Clear / Empty --';
+        return `<option value="${sub}" ${sub === selected ? 'selected' : ''}>${label}</option>`;
+      }).join('');
+
+      document.getElementById('batchSchedBody').innerHTML = res.schedule.map(s => `
+        <tr>
+          <td>${s.date}</td><td>${s.day}</td><td>${s.timeSlot}</td>
+          <td><select class="slot-select" onchange="onSlotChange(${s.rowNum}, this.value)">${buildOptions(s.subject)}</select></td>
+          <td>${s.code ? `<span class="badge badge-code">${s.code}</span>` : '-'}</td>
+          <td>${s.clash ? `<span class="badge ${s.clash === 'OK' ? 'badge-free' : 'badge-busy'}">${s.clash}</span>` : '-'}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('batchSchedCards').innerHTML = res.schedule.map(s => `
+        <div class="m-card">
+          <div class="m-card-top">
+            <div>
+              <div class="m-card-title">${s.date} (${s.day})</div>
+              <div class="m-card-sub">ðŸ•’ ${s.timeSlot || 'No slot'}</div>
+            </div>
+            ${s.clash ? `<span class="badge ${s.clash === 'OK' ? 'badge-free' : 'badge-busy'}">${s.clash}</span>` : ''}
+          </div>
+          <select class="slot-select full-w" onchange="onSlotChange(${s.rowNum}, this.value)">${buildOptions(s.subject)}</select>
+        </div>
+      `).join('');
+    }
+
+    async function onSlotChange(rowNum, subject) {
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in âš™ first.'); return; }
+      showToast('Saving class...');
+      const res = await callApiPost('updateSlot', { rowNum, subject });
+      showToast(res.message);
+      loadBatchData();
+      loadAvailability();
+    }
+
+    async function loadAvailability() {
+      const dt = document.getElementById('availDate').value;
+      if (!dt) return;
+      availCache = await callApiGet('avail', { date: dt });
+      filterAvailTable();
+    }
+
+    function filterAvailTable() {
+      const q = document.getElementById('availSearch').value.toLowerCase();
+      const filtered = availCache.filter(r =>
+        r.code.toLowerCase().includes(q) ||
+        r.name.toLowerCase().includes(q) ||
+        r.subject.toLowerCase().includes(q)
+      );
+      renderAvailRows(filtered);
+    }
+
+    function renderAvailRows(rows) {
+      const tbody = document.getElementById('availBody');
+      const cards = document.getElementById('availCards');
+      if (!rows || rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:20px;">No matching faculty.</td></tr>';
+        cards.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);">No matching faculty.</div>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><span class="badge badge-code">${r.code}</span></td>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.subject}</td>
+          ${r.slots.map(s => s === 'FREE'
+            ? `<td><span class="badge badge-free">FREE</span></td>`
+            : `<td><span class="badge badge-busy" title="${s}">${s}</span></td>`
+          ).join('')}
+          <td><strong style="color:var(--navy)">${r.freeSlots}/5</strong></td>
+        </tr>
+      `).join('');
+
+      const slotNames = ['4:30', '5:30', '6:30', '7:30', '8:30'];
+      cards.innerHTML = rows.map(r => `
+        <div class="m-card">
+          <div class="m-card-top">
+            <div><span class="badge badge-code">${r.code}</span> <strong>${r.name}</strong> <span class="m-card-sub">(${r.subject})</span></div>
+            <span class="badge badge-free">${r.freeSlots}/5 Free</span>
+          </div>
+          <div class="m-slots-grid">
+            ${r.slots.map((s, idx) => `
+              <div class="m-slot-pill">
+                <div class="t">${slotNames[idx]} PM</div>
+                ${s === 'FREE' ? `<span class="badge badge-free">FREE</span>` : `<span class="badge badge-busy">${s}</span>`}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function onHistorySelectChange() {
+      const dt = document.getElementById('historyDateSelect').value;
+      loadHistory(dt);
+    }
+
+    function onHistoryPickerChange() {
+      const dt = document.getElementById('historyDatePick').value;
+      if (dt) loadHistory(dt);
+    }
+
+    async function loadHistory(dt) {
+      if (!dt) return;
+      const res = await callApiGet('history', { date: dt });
+      historyCache = res.classes || [];
+      document.getElementById('hStatTotal').textContent = res.stats ? res.stats.total : historyCache.length;
+      document.getElementById('hStatTeachers').textContent = res.stats ? res.stats.teachers : 0;
+      document.getElementById('hStatBatches').textContent = res.stats ? res.stats.batches : 0;
+      document.getElementById('hStatExtra').textContent = res.stats ? res.stats.extra : 0;
+      filterHistoryTable();
+    }
+
+    function filterHistoryTable() {
+      const q = document.getElementById('historySearch').value.toLowerCase();
+      const filtered = historyCache.filter(r =>
+        (r.batch || '').toLowerCase().includes(q) ||
+        (r.subject || '').toLowerCase().includes(q) ||
+        (r.code || '').toLowerCase().includes(q) ||
+        (r.source || '').toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById('historyBody');
+      const cards = document.getElementById('historyCards');
+      if (!filtered || filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--muted);">No classes found for this date.</td></tr>';
+        cards.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);">No classes found for this date.</div>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.timeSlot || '-'}</strong></td>
+          <td>${r.batch}</td>
+          <td><strong>${r.subject}</strong></td>
+          <td>${r.code ? `<span class="badge badge-code">${r.code}</span>` : '-'}</td>
+          <td>${r.studio || '-'}</td>
+          <td><span class="badge badge-free">${r.source}</span></td>
+        </tr>
+      `).join('');
+      cards.innerHTML = filtered.map(r => `
+        <div class="m-card">
+          <div class="m-card-top">
+            <div class="m-card-title">${r.subject}</div>
+            ${r.code ? `<span class="badge badge-code">${r.code}</span>` : ''}
+          </div>
+          <div class="m-card-sub">ðŸ“š ${r.batch}</div>
+          <div class="m-card-sub" style="margin-top:4px;">ðŸ•’ ${r.timeSlot || '-'} &nbsp;|&nbsp; Studio: ${r.studio || '-'} &nbsp;|&nbsp; ${r.source}</div>
+        </div>
+      `).join('');
+    }
+
+    async function loadLeaves() {
+      const leaves = await callApiGet('leaves');
+      const tbody = document.getElementById('leavesBody');
+      if (!leaves || leaves.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:16px;color:var(--muted);">No leaves marked.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = leaves.map(l => `
+        <tr>
+          <td><span class="badge badge-code">${l.code}</span></td>
+          <td>${l.date}</td>
+          <td>${l.note || '-'}</td>
+          <td><button class="icon-btn" onclick="deleteLeave(${l.rowNum})">Remove</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function submitLeave(btn) {
+      const code = document.getElementById('leaveCode').value;
+      const date = document.getElementById('leaveDate').value;
+      const note = document.getElementById('leaveNote').value;
+      if (!code || !date) { showToast('Select teacher and date.'); return; }
+      btn.disabled = true;
+      const res = await callApiPost('addLeave', { code, date, note });
+      btn.disabled = false;
+      showToast(res.message);
+      document.getElementById('leaveNote').value = '';
+      loadLeaves();
+    }
+
+    async function deleteLeave(rowNum) {
+      const res = await callApiPost('removeLeave', { rowNum });
+      showToast(res.message);
+      loadLeaves();
+    }
+
+    async function runCreateNewSheet(btn) {
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in âš™ first.'); return; }
+      btn.disabled = true;
+      showToast('Creating new next-week sheet & auto-scheduling...');
+      const res = await callApiPost('createNewSheet');
+      btn.disabled = false;
+      showToast(res.message);
+      if (res.url) window.open(res.url, '_blank');
+    }
+
+    async function runAutoSchedule(btn) {
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in âš™ first.'); return; }
+      btn.disabled = true;
+      showToast('Auto-scheduling clash-free classes...');
+      const res = await callApiPost('autoSchedule');
+      btn.disabled = false;
+      showToast(res.message);
+      if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    init();
+    }
+
+    async function runShiftDates(btn) {
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in âš™ first.'); return; }
+      btn.disabled = true;
+      showToast('Shifting weekly dates by +7 days...');
+      const res = await callApiPost('shiftDates', { days: 7 });
+      btn.disabled = false;
+      showToast(res.message);
+      if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    init();
+    }
+
+    async function runClearSubjects(btn) {
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in âš™ first.'); return; }
+      if (!confirm('Clear all subjects in Schedule Planner?')) return;
+      btn.disabled = true;
+      const res = await callApiPost('clearWeek');
+      btn.disabled = false;
+      showToast(res.message);
+      if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    init();
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    init();
+  </script>
+</body>
+</html>

@@ -7,9 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Shiksha Nation" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Shiksha Nation — Schedule App</title>
+  <title>Shiksha Nation &#8212; Schedule App</title>
   <style>
     :root {
       --navy: #14365D;
@@ -331,16 +329,16 @@
     </div>
 
     <div class="header-right">
-      <button class="install-btn" id="installBtn" onclick="installApp()">⬇ Install App</button>
-      <button class="icon-btn" onclick="init()" title="Refresh">↻ Sync</button>
-      <button class="icon-btn" id="settingsBtn" onclick="openSettings()" title="Connect Sheet URL">⚙</button>
+      <button class="install-btn" id="installBtn" onclick="installApp()">&#11015; Install App</button>
+      <button class="icon-btn" onclick="init()" title="Refresh">&#8635; Sync</button>
+      <button class="icon-btn" id="settingsBtn" onclick="openSettings()" title="Connect Sheet URL">&#9881;</button>
     </div>
   </header>
 
   <div class="container">
     <div id="connectBanner" class="panel hidden" style="background:#FFFBEB;border-color:#FDE68A;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
       <div style="font-size:12.5px;color:#92400E;font-weight:600;">
-        🔗 Google Sheet abhi connected nahi hai. Live scheduling ke liye apna Apps Script Web App URL connect karein.
+        &#128279; Google Sheet abhi connected nahi hai. Live scheduling ke liye apna Apps Script Web App URL connect karein.
       </div>
       <button class="action-btn btn-primary" style="padding:7px 14px;" onclick="openSettings()">Connect Sheet URL</button>
     </div>
@@ -355,30 +353,30 @@
     <!-- Desktop Quick Actions -->
     <div class="actions-grid desktop-actions">
       <button class="action-btn btn-primary" onclick="runCreateNewSheet(this)">
-        <span class="title">🚀 1-Click: New Sheet (Next Week)</span>
+        <span class="title">&#128640; 1-Click: New Sheet (Next Week)</span>
         <span class="sub">Nayi sheet banaye + dates +7 + auto-schedule</span>
       </button>
       <button class="action-btn btn-navy" onclick="runAutoSchedule(this)">
-        <span class="title">⚡ Auto-Schedule Current Sheet</span>
+        <span class="title">&#9889; Auto-Schedule Current Sheet</span>
         <span class="sub">Batch Detail + Bandwidth se clash-free schedule</span>
       </button>
       <button class="action-btn btn-cool" onclick="switchTab('avail')">
-        <span class="title">👩‍🏫 Faculty Availability</span>
+        <span class="title">&#128105;&#8205;&#127979; Faculty Availability</span>
         <span class="sub">Dekhein kaun si faculty kis time FREE hai</span>
       </button>
       <button class="action-btn btn-outline" onclick="runShiftDates(this)">
-        <span class="title">📅 Shift Weekly Dates (+7 Days)</span>
+        <span class="title">&#128197; Shift Weekly Dates (+7 Days)</span>
         <span class="sub">Planner & Grid dates aage badhayein</span>
       </button>
     </div>
 
     <!-- Desktop Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" id="tabBtnBatch" onclick="switchTab('batch')">📅 Schedule & Edit</button>
-      <button class="tab-btn" id="tabBtnAvail" onclick="switchTab('avail')">👩‍🏫 Faculty Availability</button>
-      <button class="tab-btn" id="tabBtnHistory" onclick="switchTab('history')">📜 Past & Date History</button>
-      <button class="tab-btn" id="tabBtnLeaves" onclick="switchTab('leaves')">🏖 Leaves</button>
-      <button class="tab-btn" id="tabBtnActions" onclick="switchTab('actions')">⚡ Tools</button>
+      <button class="tab-btn active" id="tabBtnBatch" onclick="switchTab('batch')">&#128197; Schedule & Edit</button>
+      <button class="tab-btn" id="tabBtnAvail" onclick="switchTab('avail')">&#128105;&#8205;&#127979; Faculty Availability</button>
+      <button class="tab-btn" id="tabBtnHistory" onclick="switchTab('history')">&#128220; Past & Date History</button>
+      <button class="tab-btn" id="tabBtnLeaves" onclick="switchTab('leaves')">&#127958; Leaves</button>
+      <button class="tab-btn" id="tabBtnActions" onclick="switchTab('actions')">&#9889; Tools</button>
     </div>
 
     <!-- Panel 1: Batch Scheduling & Editing -->
@@ -490,19 +488,19 @@
       <div class="panel-header"><h2>Weekly Automation Tools</h2></div>
       <div class="actions-grid">
         <button class="action-btn btn-primary" onclick="runCreateNewSheet(this)">
-          <span class="title">🚀 1-Click: New Sheet (Next Week)</span>
+          <span class="title">&#128640; 1-Click: New Sheet (Next Week)</span>
           <span class="sub">Nayi sheet banaye + dates +7 + auto-schedule</span>
         </button>
         <button class="action-btn btn-navy" onclick="runAutoSchedule(this)">
-          <span class="title">⚡ Auto-Schedule Current Sheet</span>
+          <span class="title">&#9889; Auto-Schedule Current Sheet</span>
           <span class="sub">Batch Detail + Max 3 late/week + clash-free</span>
         </button>
         <button class="action-btn btn-cool" onclick="runShiftDates(this)">
-          <span class="title">📅 Shift Weekly Dates (+7 Days)</span>
+          <span class="title">&#128197; Shift Weekly Dates (+7 Days)</span>
           <span class="sub">Planner aur Grid dates shift karein</span>
         </button>
         <button class="action-btn btn-outline" onclick="runClearSubjects(this)">
-          <span class="title">🧹 Reset / Clear Week</span>
+          <span class="title">&#129529; Reset / Clear Week</span>
           <span class="sub">Schedule Planner ke subjects clear karein</span>
         </button>
       </div>
@@ -512,11 +510,11 @@
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="bnav-btn active" id="bnavBatch" onclick="switchTab('batch')"><span class="ico">📅</span>Schedule</button>
-      <button class="bnav-btn" id="bnavAvail" onclick="switchTab('avail')"><span class="ico">👩‍🏫</span>Free</button>
-      <button class="bnav-btn" id="bnavHistory" onclick="switchTab('history')"><span class="ico">📜</span>History</button>
-      <button class="bnav-btn" id="bnavLeaves" onclick="switchTab('leaves')"><span class="ico">🏖</span>Leaves</button>
-      <button class="bnav-btn" id="bnavActions" onclick="switchTab('actions')"><span class="ico">⚡</span>Tools</button>
+      <button class="bnav-btn active" id="bnavBatch" onclick="switchTab('batch')"><span class="ico">&#128197;</span>Schedule</button>
+      <button class="bnav-btn" id="bnavAvail" onclick="switchTab('avail')"><span class="ico">&#128105;&#8205;&#127979;</span>Free</button>
+      <button class="bnav-btn" id="bnavHistory" onclick="switchTab('history')"><span class="ico">&#128220;</span>History</button>
+      <button class="bnav-btn" id="bnavLeaves" onclick="switchTab('leaves')"><span class="ico">&#127958;</span>Leaves</button>
+      <button class="bnav-btn" id="bnavActions" onclick="switchTab('actions')"><span class="ico">&#9889;</span>Tools</button>
     </div>
   </nav>
 
@@ -654,7 +652,7 @@
         const data = await callApiGet('init');
         populateInit(data);
       } catch (e) {
-        showToast('Sync error: Check sheet connection in ⚙');
+        showToast('Sync error: Check sheet connection in \u2699');
       }
     }
 
@@ -681,7 +679,7 @@
       if (curB && data.batches.includes(curB)) bSel.value = curB;
 
       const lSel = document.getElementById('leaveCode');
-      lSel.innerHTML = (data.faculty || []).map(f => `<option value="${f.code}">${f.code} — ${f.name}</option>`).join('');
+      lSel.innerHTML = (data.faculty || []).map(f => `<option value="${f.code}">${f.code} &#8212; ${f.name}</option>`).join('');
 
       if (isGAS || apiUrl) {
         loadBatchData();
@@ -720,7 +718,7 @@
           <div class="m-card-top">
             <div>
               <div class="m-card-title">${s.date} (${s.day})</div>
-              <div class="m-card-sub">🕒 ${s.timeSlot || 'No slot'}</div>
+              <div class="m-card-sub">&#128338; ${s.timeSlot || 'No slot'}</div>
             </div>
             ${s.clash ? `<span class="badge ${s.clash === 'OK' ? 'badge-free' : 'badge-busy'}">${s.clash}</span>` : ''}
           </div>
@@ -730,7 +728,7 @@
     }
 
     async function onSlotChange(rowNum, subject) {
-      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in ⚙ first.'); return; }
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in \u2699 first.'); return; }
       showToast('Saving class...');
       const res = await callApiPost('updateSlot', { rowNum, subject });
       showToast(res.message);
@@ -847,8 +845,8 @@
             <div class="m-card-title">${r.subject}</div>
             ${r.code ? `<span class="badge badge-code">${r.code}</span>` : ''}
           </div>
-          <div class="m-card-sub">📚 ${r.batch}</div>
-          <div class="m-card-sub" style="margin-top:4px;">🕒 ${r.timeSlot || '-'} &nbsp;|&nbsp; Studio: ${r.studio || '-'} &nbsp;|&nbsp; ${r.source}</div>
+          <div class="m-card-sub">&#128218; ${r.batch}</div>
+          <div class="m-card-sub" style="margin-top:4px;">&#128338; ${r.timeSlot || '-'} &nbsp;|&nbsp; Studio: ${r.studio || '-'} &nbsp;|&nbsp; ${r.source}</div>
         </div>
       `).join('');
     }
@@ -890,7 +888,7 @@
     }
 
     async function runCreateNewSheet(btn) {
-      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in ⚙ first.'); return; }
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in \u2699 first.'); return; }
       btn.disabled = true;
       showToast('Creating new next-week sheet & auto-scheduling...');
       const res = await callApiPost('createNewSheet');
@@ -900,7 +898,7 @@
     }
 
     async function runAutoSchedule(btn) {
-      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in ⚙ first.'); return; }
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in \u2699 first.'); return; }
       btn.disabled = true;
       showToast('Auto-scheduling clash-free classes...');
       const res = await callApiPost('autoSchedule');
@@ -913,7 +911,7 @@
     }
 
     async function runShiftDates(btn) {
-      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in ⚙ first.'); return; }
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in \u2699 first.'); return; }
       btn.disabled = true;
       showToast('Shifting weekly dates by +7 days...');
       const res = await callApiPost('shiftDates', { days: 7 });
@@ -926,7 +924,7 @@
     }
 
     async function runClearSubjects(btn) {
-      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in ⚙ first.'); return; }
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in \u2699 first.'); return; }
       if (!confirm('Clear all subjects in Schedule Planner?')) return;
       btn.disabled = true;
       const res = await callApiPost('clearWeek');

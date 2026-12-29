@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shiksha-nation-schedule-v8';
+const CACHE_NAME = 'shiksha-nation-schedule-v9';
 const ASSETS = ['./manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

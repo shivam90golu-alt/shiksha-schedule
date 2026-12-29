@@ -3,100 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F2942" />
+  <meta name="theme-color" content="#14365D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Shiksha Nation" />
   <title>Shiksha Nation &#8212; Schedule Control Center</title>
   <style>
     :root {
-      --navy: #0F2942;
-      --navy-2: #1E3A8A;
-      --accent: #2563EB;
-      --accent-soft: #EFF6FF;
-      --bg: #EEF2F7;
-      --dot-color: #CBD5E1;
+      /* Default Theme: Shiksha Classic (Logo Navy + Coral-Magenta-Blue) */
+      --accent: #14365D;
+      --accent-2: #4E74E8;
+      --accent-grad: linear-gradient(135deg, #FF7A18 0%, #E63B8C 52%, #4E74E8 100%);
+      --accent-solid-grad: linear-gradient(135deg, #14365D 0%, #2B5B9E 100%);
+      --accent-soft: #EEF4FF;
+      --accent-soft-2: #FFF4ED;
+      --accent-border: #CBD8F0;
+      --accent-text: #14365D;
+
+      --bg: #F3F6FB;
       --card: #FFFFFF;
       --surface: #F8FAFC;
-      --border: #DCE3ED;
-      --border-strong: #B8C4D4;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
       --text: #0F172A;
       --text-2: #334155;
       --muted: #64748B;
-      --grad-brand: linear-gradient(90deg, #F97316 0%, #DB2777 48%, #2563EB 100%);
-      --grad-cool: linear-gradient(135deg, #10B981 0%, #0EA5E9 100%);
+
       --free-bg: #ECFDF5;
-      --free-border: #6EE7B7;
+      --free-border: #A7F3D0;
       --free-text: #047857;
       --busy-bg: #FEF2F2;
-      --busy-border: #FCA5A5;
+      --busy-border: #FECACA;
       --busy-text: #B91C1C;
-      --code-bg: #EFF6FF;
-      --code-text: #1E40AF;
+      --code-bg: var(--accent-soft);
+      --code-text: var(--accent-text);
       --row-hover: #F1F5F9;
-      --thead-bg: #0F172A;
-      --thead-fg: #E2E8F0;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.09);
-      --chip-warm-bg: #FFF7ED;
-      --chip-warm-fg: #C2410C;
-      --chip-navy-bg: #EFF6FF;
-      --chip-navy-fg: #1D4ED8;
-      --chip-teal-bg: #ECFEFF;
-      --chip-teal-fg: #0E7490;
-      --chip-slate-bg: #F1F5F9;
-      --chip-slate-fg: #334155;
+      --thead-bg: var(--accent);
+      --thead-fg: #FFFFFF;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 22px rgba(15, 23, 42, 0.09);
     }
 
+    /* Color Theme Presets */
+    body[data-theme="fresh"] {
+      --accent: #0B4F5C;
+      --accent-2: #00B8D9;
+      --accent-grad: linear-gradient(135deg, #12C932 0%, #00B8D9 100%);
+      --accent-solid-grad: linear-gradient(135deg, #0B4F5C 0%, #008FA8 100%);
+      --accent-soft: #ECFEFF;
+      --accent-soft-2: #ECFDF5;
+      --accent-border: #A5F3FC;
+      --accent-text: #0E7490;
+    }
+    body[data-theme="indigo"] {
+      --accent: #2E1F6B;
+      --accent-2: #6366F1;
+      --accent-grad: linear-gradient(135deg, #4338CA 0%, #7C3AED 55%, #EC4899 100%);
+      --accent-solid-grad: linear-gradient(135deg, #312E81 0%, #4F46E5 100%);
+      --accent-soft: #EEF2FF;
+      --accent-soft-2: #F5F3FF;
+      --accent-border: #C7D2FE;
+      --accent-text: #3730A3;
+    }
+    body[data-theme="coral"] {
+      --accent: #7C2D12;
+      --accent-2: #F97316;
+      --accent-grad: linear-gradient(135deg, #F97316 0%, #E11D48 100%);
+      --accent-solid-grad: linear-gradient(135deg, #9A3412 0%, #EA580C 100%);
+      --accent-soft: #FFF7ED;
+      --accent-soft-2: #FFF1F2;
+      --accent-border: #FED7AA;
+      --accent-text: #C2410C;
+    }
+    body[data-theme="slate"] {
+      --accent: #1E293B;
+      --accent-2: #0284C7;
+      --accent-grad: linear-gradient(135deg, #0F172A 0%, #0284C7 100%);
+      --accent-solid-grad: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+      --accent-soft: #F1F5F9;
+      --accent-soft-2: #E0F2FE;
+      --accent-border: #CBD5E1;
+      --accent-text: #0F172A;
+    }
+
+    /* Night Mode (Active 5:00 PM - 6:00 AM in Auto, or manual Night) */
     body.dark {
-      --navy: #38BDF8;
-      --navy-2: #60A5FA;
-      --accent: #38BDF8;
-      --accent-soft: #172554;
-      --bg: #060B14;
-      --dot-color: #162238;
-      --card: #0E1729;
-      --surface: #131F36;
-      --border: #1E2D4A;
-      --border-strong: #2E4268;
+      --bg: #080E1A;
+      --card: #10192B;
+      --surface: #152138;
+      --border: #20304D;
+      --border-strong: #2F4469;
       --text: #F1F5F9;
       --text-2: #CBD5E1;
-      --muted: #8BA0BE;
-      --free-bg: rgba(16, 185, 129, 0.14);
-      --free-border: rgba(52, 211, 153, 0.35);
-      --free-text: #34D399;
-      --busy-bg: rgba(239, 68, 68, 0.14);
-      --busy-border: rgba(248, 113, 113, 0.35);
-      --busy-text: #F87171;
-      --code-bg: rgba(56, 189, 248, 0.12);
-      --code-text: #7DD3FC;
-      --row-hover: #17243D;
-      --thead-bg: #16223A;
-      --thead-fg: #94A3B8;
-      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --muted: #94A3B8;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-soft-2: rgba(244, 114, 182, 0.12);
+      --accent-border: rgba(96, 165, 250, 0.30);
+      --accent-text: #93C5FD;
+      --free-bg: rgba(16, 185, 129, 0.15);
+      --free-border: rgba(52, 211, 153, 0.32);
+      --free-text: #6EE7B7;
+      --busy-bg: rgba(239, 68, 68, 0.15);
+      --busy-border: rgba(248, 113, 113, 0.32);
+      --busy-text: #FCA5A5;
+      --row-hover: #182742;
+      --thead-bg: #172540;
+      --thead-fg: #E2E8F0;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.45);
-      --chip-warm-bg: rgba(249, 115, 22, 0.16);
-      --chip-warm-fg: #FDBA74;
-      --chip-navy-bg: rgba(59, 130, 246, 0.16);
-      --chip-navy-fg: #93C5FD;
-      --chip-teal-bg: rgba(20, 184, 166, 0.16);
-      --chip-teal-fg: #5EEAD4;
-      --chip-slate-bg: #1E293B;
-      --chip-slate-fg: #CBD5E1;
     }
+    body.dark[data-theme="fresh"] { --accent-soft: rgba(20, 184, 166, 0.15); --accent-border: rgba(45, 212, 191, 0.32); --accent-text: #5EEAD4; }
+    body.dark[data-theme="indigo"] { --accent-soft: rgba(129, 140, 248, 0.16); --accent-border: rgba(165, 180, 252, 0.32); --accent-text: #A5B4FC; }
+    body.dark[data-theme="coral"] { --accent-soft: rgba(251, 146, 60, 0.15); --accent-border: rgba(253, 186, 116, 0.32); --accent-text: #FDBA74; }
+    body.dark[data-theme="slate"] { --accent-soft: rgba(148, 163, 184, 0.15); --accent-border: rgba(148, 163, 184, 0.32); --accent-text: #CBD5E1; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: var(--bg);
-      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-      background-size: 20px 20px;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 80px;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .brand-bar { height: 3px; background: var(--grad-brand); width: 100%; position: sticky; top: 0; z-index: 40; }
+    .brand-bar { height: 4px; background: var(--accent-grad); width: 100%; position: sticky; top: 0; z-index: 40; }
 
     header {
       background: var(--card);
@@ -107,19 +137,19 @@
       justify-content: space-between;
       gap: 12px;
       position: sticky;
-      top: 3px;
+      top: 4px;
       z-index: 30;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-title h1 { font-size: 15.5px; font-weight: 700; color: var(--text); letter-spacing: 0.3px; }
-    .brand-title p { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-title h1 { font-size: 15.5px; font-weight: 800; color: var(--text); letter-spacing: 0.3px; }
+    .brand-title p { font-size: 11px; color: var(--muted); margin-top: 1px; }
 
-    .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .icon-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-2);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 7px 11px;
       font-size: 12px;
       font-weight: 600;
@@ -129,12 +159,12 @@
       gap: 5px;
       transition: all 0.15s ease;
     }
-    .icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .icon-btn:hover { border-color: var(--accent-2); color: var(--text); }
     .install-btn {
-      background: #0F2942;
+      background: var(--accent-solid-grad);
       color: #FFF;
-      border: 1px solid #1E3A5F;
-      border-radius: 8px;
+      border: none;
+      border-radius: 9px;
       padding: 7px 12px;
       font-size: 12px;
       font-weight: 600;
@@ -143,158 +173,127 @@
       align-items: center;
       gap: 5px;
     }
-    body.dark .install-btn { background: #2563EB; border-color: #3B82F6; }
 
-    .container { max-width: 1140px; margin: 0 auto; padding: 18px 18px 28px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 16px 16px 28px; }
 
-    /* Stats Row */
+    /* Unified KPI Cards */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .stat-pill {
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 3px solid #2563EB;
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 3px;
-    }
-    .stat-pill.kpi-purple { border-top-color: #7C3AED; }
-    .stat-pill.kpi-teal { border-top-color: #0D9488; }
-    .stat-pill.kpi-amber { border-top-color: #F59E0B; }
-    .stat-pill .lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .stat-pill .val { font-size: 24px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-
-    /* Action Command Cards (Engineer Tech-Console Palette) */
-    .actions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 11px;
-      margin-bottom: 18px;
-    }
-    .action-btn {
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-      color: #F8FAFC;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 14px 15px;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      box-shadow: var(--shadow-sm);
+      gap: 4px;
       position: relative;
       overflow: hidden;
     }
-    .action-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); filter: brightness(1.06); }
+    .stat-pill::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent-grad);
+    }
+    .stat-pill .lbl { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-pill .val { font-size: 23px; font-weight: 800; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+
+    /* Unified Action Cards (All cards follow active theme cleanly!) */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .action-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 15px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .action-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent-2); }
     .action-btn:active { transform: scale(0.99); }
     .action-btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
 
-    .action-btn.cmd-blue { background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 62%, #2563EB 100%); border-color: rgba(96, 165, 250, 0.35); }
-    .action-btn.cmd-teal { background: linear-gradient(135deg, #0B192C 0%, #115E59 65%, #0D9488 100%); border-color: rgba(45, 212, 191, 0.35); }
-    .action-btn.cmd-cyan { background: linear-gradient(135deg, #0F172A 0%, #075985 65%, #0284C7 100%); border-color: rgba(56, 189, 248, 0.35); }
-    .action-btn.cmd-indigo { background: linear-gradient(135deg, #1E1B4B 0%, #3730A3 65%, #4F46E5 100%); border-color: rgba(129, 140, 248, 0.35); }
+    .action-btn.is-hero {
+      background: var(--accent-solid-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .action-btn.is-hero .title { color: #FFFFFF; }
+    .action-btn.is-hero .sub { color: rgba(255, 255, 255, 0.85); }
+    .action-btn.is-hero .act-chip { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.25); }
 
     .act-chip {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 17px;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #FFF;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
     }
-
-    .act-text { display: flex; flex-direction: column; gap: 3px; }
-    .action-btn .title { font-size: 13.5px; font-weight: 700; color: #FFFFFF; }
-    .action-btn .sub { font-size: 11px; color: rgba(226, 232, 240, 0.85); line-height: 1.35; }
-    .cmd-tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #E2E8F0;
-      margin-left: auto;
-      align-self: flex-start;
-      letter-spacing: 0.5px;
-    }
-
-    .status-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--free-bg);
-      color: var(--free-text);
-      border: 1px solid var(--free-border);
-    }
-    .status-dot::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .act-text { display: flex; flex-direction: column; gap: 2px; }
+    .action-btn .title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .action-btn .sub { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
 
     .btn-primary-solid {
-      background: #0F2942;
+      background: var(--accent-grad);
       color: #FFF;
-      border: 1px solid #0F2942;
+      border: none;
       border-radius: 9px;
-      padding: 8px 15px;
+      padding: 9px 16px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .btn-primary-solid:hover { background: #1B3B5A; }
-    body.dark .btn-primary-solid { background: #2563EB; border-color: #3B82F6; }
+    .btn-primary-solid:hover { filter: brightness(1.06); }
 
-    /* Segmented Tabs */
+    /* Unified Colored Tabs (All tabs softly colored, active tab vibrant!) */
     .tabs {
-      display: inline-flex;
-      gap: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 11px;
-      box-shadow: var(--shadow-sm);
-      overflow-x: auto;
-      max-width: 100%;
     }
     .tab-btn {
-      background: transparent;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 8px 15px;
+      border-radius: 10px;
       font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--accent-text);
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s ease;
     }
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn.active { background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%); color: #FFF; }
-    body.dark .tab-btn.active { background: linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%); color: #FFF; }
+    .tab-btn:hover { filter: brightness(0.97); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: var(--accent-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(20, 54, 93, 0.18);
+    }
 
     /* Panels */
     .panel {
@@ -314,22 +313,21 @@
       margin-bottom: 14px;
     }
     .panel-header h2 { font-size: 15px; font-weight: 700; color: var(--text); }
-    .section-sub { font-size: 12px; font-weight: 700; color: var(--text-2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .section-sub { font-size: 11.5px; font-weight: 700; color: var(--accent-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; }
 
     select, input[type="text"], input[type="date"], input[type="url"] {
       padding: 8px 11px;
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 13px;
       color: var(--text);
       font-weight: 500;
       background: var(--card);
       outline: none;
       max-width: 100%;
-      transition: border-color 0.15s ease;
     }
-    select:focus, input:focus { border-color: #3B82F6; }
+    select:focus, input:focus { border-color: var(--accent-2); }
     .full-w { width: 100%; }
 
     /* Tables */
@@ -344,10 +342,9 @@
       text-align: left;
       padding: 10px 12px;
       font-weight: 700;
-      font-size: 10.5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
       white-space: nowrap;
       z-index: 2;
     }
@@ -375,22 +372,38 @@
     }
     .badge-free { background: var(--free-bg); color: var(--free-text); border-color: var(--free-border); }
     .badge-busy { background: var(--busy-bg); color: var(--busy-text); border-color: var(--busy-border); max-width: 165px; overflow: hidden; text-overflow: ellipsis; }
-    .badge-code { background: var(--code-bg); color: var(--code-text); border-color: var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge-code { background: var(--code-bg); color: var(--code-text); border-color: var(--accent-border); font-weight: 700; }
 
     .split-grid { display: grid; grid-template-columns: 1fr 1.65fr; gap: 16px; }
+
+    /* Theme Picker Swatches */
+    .theme-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    .theme-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .theme-opt.active { border-color: var(--accent-2); background: var(--accent-soft); }
+    .swatch { width: 46px; height: 18px; border-radius: 999px; }
 
     /* Mobile Bottom Navigation */
     .bottom-nav {
       display: none;
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       background: var(--card);
       border-top: 1px solid var(--border);
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
       z-index: 50;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
     }
     .bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
     .bnav-btn {
@@ -408,16 +421,11 @@
       cursor: pointer;
     }
     .bnav-btn .ico { font-size: 16px; }
-    .bnav-btn.active { color: var(--navy); background: var(--surface); }
+    .bnav-btn.active { color: #FFF; background: var(--accent-grad); }
 
     /* Mobile Cards */
     .mobile-cards { display: none; flex-direction: column; gap: 10px; }
-    .m-card {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px;
-      background: var(--surface);
-    }
+    .m-card { border: 1px solid var(--border); border-radius: 11px; padding: 12px; background: var(--surface); }
     .m-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .m-card-title { font-size: 13px; font-weight: 700; color: var(--text); }
     .m-card-sub { font-size: 11.5px; color: var(--muted); }
@@ -425,7 +433,6 @@
     .m-slot-pill { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; font-size: 11px; }
     .m-slot-pill .t { color: var(--muted); font-weight: 600; margin-bottom: 3px; }
 
-    /* Connect Banner */
     .connect-banner {
       background: var(--card);
       border: 1px solid var(--border);
@@ -441,7 +448,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -459,7 +465,7 @@
       border-radius: 14px;
       padding: 20px;
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.22);
     }
     .modal-card h3 { font-size: 15.5px; color: var(--text); margin-bottom: 8px; }
@@ -499,7 +505,7 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="classic">
   <div class="brand-bar"></div>
 
   <header>
@@ -521,14 +527,14 @@
       </svg>
       <div class="brand-title">
         <h1>SHIKSHA NATION</h1>
-        <p>Schedule Control Console &middot; <span style="font-family:monospace;">v9.0</span></p>
+        <p>Schedule Control Center &middot; v10</p>
       </div>
-      <span class="status-dot" id="liveBadge">LIVE</span>
     </div>
 
     <div class="header-right">
       <button class="install-btn" id="installBtn" onclick="installApp()">&#11015; Install</button>
-      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Day / Night Mode">&#127769; Night</button>
+      <button class="icon-btn" id="themeColorBtn" onclick="openThemeModal()" title="Change App Colors">&#127912; Theme</button>
+      <button class="icon-btn" id="modeBtn" onclick="cycleMode()" title="Auto after 5 PM / Day / Night">&#9200; Auto</button>
       <button class="icon-btn" onclick="init()" title="Refresh">&#8635; Sync</button>
       <button class="icon-btn" id="settingsBtn" onclick="openSettings()" title="Sheet Connection">&#9881;</button>
     </div>
@@ -544,54 +550,50 @@
 
     <div class="stats-row">
       <div class="stat-pill"><div class="lbl">Scheduled Classes</div><div class="val" id="statScheduled">--</div></div>
-      <div class="stat-pill kpi-purple"><div class="lbl">Active Batches</div><div class="val" id="statBatches">--</div></div>
-      <div class="stat-pill kpi-teal"><div class="lbl">Total Faculty</div><div class="val" id="statFaculty">--</div></div>
-      <div class="stat-pill kpi-amber"><div class="lbl">Active Clashes</div><div class="val" id="statClashes">--</div></div>
+      <div class="stat-pill"><div class="lbl">Active Batches</div><div class="val" id="statBatches">--</div></div>
+      <div class="stat-pill"><div class="lbl">Total Faculty</div><div class="val" id="statFaculty">--</div></div>
+      <div class="stat-pill"><div class="lbl">Active Clashes</div><div class="val" id="statClashes">--</div></div>
     </div>
 
-    <!-- Desktop Quick Actions -->
+    <!-- Desktop Quick Actions (Unified Theme) -->
     <div class="actions-grid desktop-actions">
-      <button class="action-btn cmd-blue" onclick="runCreateNewSheet(this)">
+      <button class="action-btn is-hero" onclick="runCreateNewSheet(this)">
         <div class="act-chip">&#128640;</div>
         <div class="act-text">
           <span class="title">New Sheet (Next Week)</span>
           <span class="sub">1-click copy + dates +7 + clash-free</span>
         </div>
-        <span class="cmd-tag">NEW</span>
       </button>
-      <button class="action-btn cmd-teal" onclick="runAutoSchedule(this)">
+      <button class="action-btn" onclick="runAutoSchedule(this)">
         <div class="act-chip">&#9889;</div>
         <div class="act-text">
           <span class="title">Auto-Schedule Current</span>
           <span class="sub">Batch Detail + max 3 late/week rule</span>
         </div>
-        <span class="cmd-tag">AUTO</span>
       </button>
-      <button class="action-btn cmd-cyan" onclick="switchTab('avail')">
+      <button class="action-btn" onclick="switchTab('avail')">
         <div class="act-chip">&#128105;&#8205;&#127979;</div>
         <div class="act-text">
           <span class="title">Faculty Availability</span>
           <span class="sub">Time-slot wise FREE / Busy matrix</span>
         </div>
-        <span class="cmd-tag">LIVE</span>
       </button>
-      <button class="action-btn cmd-indigo" onclick="runShiftDates(this)">
+      <button class="action-btn" onclick="runShiftDates(this)">
         <div class="act-chip">&#128197;</div>
         <div class="act-text">
           <span class="title">Shift Weekly Dates (+7)</span>
           <span class="sub">Archive current week &amp; shift ahead</span>
         </div>
-        <span class="cmd-tag">+7D</span>
       </button>
     </div>
 
-    <!-- Desktop Segmented Tabs -->
+    <!-- Unified Colored Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" id="tabBtnBatch" onclick="switchTab('batch')">Schedule &amp; Edit</button>
-      <button class="tab-btn" id="tabBtnAvail" onclick="switchTab('avail')">Faculty Availability</button>
-      <button class="tab-btn" id="tabBtnHistory" onclick="switchTab('history')">Past &amp; Date History</button>
-      <button class="tab-btn" id="tabBtnLeaves" onclick="switchTab('leaves')">Teacher Leaves</button>
-      <button class="tab-btn" id="tabBtnActions" onclick="switchTab('actions')">Tools</button>
+      <button class="tab-btn active" id="tabBtnBatch" onclick="switchTab('batch')">&#128197; Schedule &amp; Edit</button>
+      <button class="tab-btn" id="tabBtnAvail" onclick="switchTab('avail')">&#128105;&#8205;&#127979; Faculty Availability</button>
+      <button class="tab-btn" id="tabBtnHistory" onclick="switchTab('history')">&#128220; Past &amp; Date History</button>
+      <button class="tab-btn" id="tabBtnLeaves" onclick="switchTab('leaves')">&#127958; Teacher Leaves</button>
+      <button class="tab-btn" id="tabBtnActions" onclick="switchTab('actions')">&#9889; Tools</button>
     </div>
 
     <!-- Panel 1: Batch Scheduling & Editing -->
@@ -705,37 +707,33 @@
     <div class="panel hidden" id="panelActions">
       <div class="panel-header"><h2>Weekly Automation Tools</h2></div>
       <div class="actions-grid">
-        <button class="action-btn cmd-blue" onclick="runCreateNewSheet(this)">
+        <button class="action-btn is-hero" onclick="runCreateNewSheet(this)">
           <div class="act-chip">&#128640;</div>
           <div class="act-text">
             <span class="title">New Sheet (Next Week)</span>
             <span class="sub">1-click copy + dates +7 + auto-schedule</span>
           </div>
-          <span class="cmd-tag">NEW</span>
         </button>
-        <button class="action-btn cmd-teal" onclick="runAutoSchedule(this)">
+        <button class="action-btn" onclick="runAutoSchedule(this)">
           <div class="act-chip">&#9889;</div>
           <div class="act-text">
             <span class="title">Auto-Schedule Current</span>
             <span class="sub">Batch Detail + max 3 late/week rule</span>
           </div>
-          <span class="cmd-tag">AUTO</span>
         </button>
-        <button class="action-btn cmd-cyan" onclick="runShiftDates(this)">
+        <button class="action-btn" onclick="runShiftDates(this)">
           <div class="act-chip">&#128197;</div>
           <div class="act-text">
             <span class="title">Shift Weekly Dates (+7)</span>
             <span class="sub">Archive current week &amp; shift dates ahead</span>
           </div>
-          <span class="cmd-tag">+7D</span>
         </button>
-        <button class="action-btn cmd-indigo" onclick="runClearSubjects(this)">
+        <button class="action-btn" onclick="runClearSubjects(this)">
           <div class="act-chip">&#129529;</div>
           <div class="act-text">
             <span class="title">Reset / Clear Week</span>
             <span class="sub">Archive &amp; clear Schedule Planner subjects</span>
           </div>
-          <span class="cmd-tag">CLR</span>
         </button>
       </div>
     </div>
@@ -751,6 +749,39 @@
       <button class="bnav-btn" id="bnavActions" onclick="switchTab('actions')"><span class="ico">&#9889;</span>Tools</button>
     </div>
   </nav>
+
+  <!-- Theme Picker Modal -->
+  <div class="modal-bg" id="themeModal">
+    <div class="modal-card">
+      <h3>&#127912; Choose App Theme</h3>
+      <p>Shiksha Nation ke brand colors ya apni pasand ka theme chunein. Day/Night mode shaam 5:00 PM ke baad auto-switch hota hai.</p>
+      <div class="theme-grid" id="themeGrid">
+        <button class="theme-opt" data-t="classic" onclick="setColorTheme('classic')">
+          <span>Shiksha Classic (Logo Navy + Coral)</span>
+          <span class="swatch" style="background:linear-gradient(135deg,#FF7A18,#E63B8C,#4E74E8);"></span>
+        </button>
+        <button class="theme-opt" data-t="fresh" onclick="setColorTheme('fresh')">
+          <span>Shiksha Fresh (Logo Green + Cyan)</span>
+          <span class="swatch" style="background:linear-gradient(135deg,#12C932,#00B8D9);"></span>
+        </button>
+        <button class="theme-opt" data-t="indigo" onclick="setColorTheme('indigo')">
+          <span>Royal Indigo (Violet + Pink)</span>
+          <span class="swatch" style="background:linear-gradient(135deg,#4338CA,#7C3AED,#EC4899);"></span>
+        </button>
+        <button class="theme-opt" data-t="coral" onclick="setColorTheme('coral')">
+          <span>Sunset Coral (Amber + Rose)</span>
+          <span class="swatch" style="background:linear-gradient(135deg,#F97316,#E11D48);"></span>
+        </button>
+        <button class="theme-opt" data-t="slate" onclick="setColorTheme('slate')">
+          <span>Executive Slate (Graphite + Sky)</span>
+          <span class="swatch" style="background:linear-gradient(135deg,#0F172A,#0284C7);"></span>
+        </button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary-solid" onclick="document.getElementById('themeModal').style.display='none'">Done</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Install Guide Modal -->
   <div class="modal-bg" id="installModal">
@@ -793,18 +824,42 @@
     let batchSchedCache = null;
     let deferredPrompt = null;
 
-    function applyTheme(mode) {
-      const isDark = mode === 'dark';
+    // Color Theme & Auto-Night Mode (after 5:00 PM)
+    function setColorTheme(name) {
+      document.body.setAttribute('data-theme', name);
+      localStorage.setItem('sn_color_theme', name);
+      document.querySelectorAll('.theme-opt').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-t') === name);
+      });
+    }
+    function openThemeModal() {
+      const cur = localStorage.getItem('sn_color_theme') || 'classic';
+      setColorTheme(cur);
+      document.getElementById('themeModal').style.display = 'flex';
+    }
+
+    function applyMode(modePref) {
+      const hr = new Date().getHours();
+      const autoNight = (hr >= 17 || hr < 6);
+      const isDark = (modePref === 'night') || (modePref === 'auto' && autoNight);
       document.body.classList.toggle('dark', isDark);
-      const btn = document.getElementById('themeBtn');
-      if (btn) btn.innerHTML = isDark ? '&#9728; Day' : '&#127769; Night';
+      const btn = document.getElementById('modeBtn');
+      if (btn) {
+        if (modePref === 'auto') btn.innerHTML = isDark ? '&#127769; Auto (5PM+)' : '&#9728; Auto (Day)';
+        else if (modePref === 'night') btn.innerHTML = '&#127769; Night';
+        else btn.innerHTML = '&#9728; Day';
+      }
     }
-    function toggleTheme() {
-      const next = document.body.classList.contains('dark') ? 'light' : 'dark';
-      localStorage.setItem('sn_theme', next);
-      applyTheme(next);
+    function cycleMode() {
+      const cur = localStorage.getItem('sn_mode_pref') || 'auto';
+      const next = cur === 'auto' ? 'day' : (cur === 'day' ? 'night' : 'auto');
+      localStorage.setItem('sn_mode_pref', next);
+      applyMode(next);
+      showToast(next === 'auto' ? 'Auto Mode: Night activates at 5:00 PM' : `Switched to ${next.toUpperCase()} mode`);
     }
-    applyTheme(localStorage.getItem('sn_theme') || 'light');
+    setColorTheme(localStorage.getItem('sn_color_theme') || 'classic');
+    applyMode(localStorage.getItem('sn_mode_pref') || 'auto');
+    setInterval(() => applyMode(localStorage.getItem('sn_mode_pref') || 'auto'), 60000);
 
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if (isGAS) {
@@ -823,9 +878,7 @@
     function installApp() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(() => {
-          deferredPrompt = null;
-        });
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
       } else {
         document.getElementById('installModal').style.display = 'flex';
       }

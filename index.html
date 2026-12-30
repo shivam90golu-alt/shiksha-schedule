@@ -527,7 +527,7 @@
       </svg>
       <div class="brand-title">
         <h1>SHIKSHA NATION</h1>
-        <p>Schedule Control Center &middot; v10</p>
+        <p>Schedule Control Center &middot; v11</p>
       </div>
     </div>
 
@@ -560,8 +560,8 @@
       <button class="action-btn is-hero" onclick="runCreateNewSheet(this)">
         <div class="act-chip">&#128640;</div>
         <div class="act-text">
-          <span class="title">New Sheet (Next Week)</span>
-          <span class="sub">1-click copy + dates +7 + clash-free</span>
+          <span class="title">New Week Tab (Same Sheet)</span>
+          <span class="sub">1-click next week tab + dates +7 + auto-schedule</span>
         </div>
       </button>
       <button class="action-btn" onclick="runAutoSchedule(this)">
@@ -710,8 +710,8 @@
         <button class="action-btn is-hero" onclick="runCreateNewSheet(this)">
           <div class="act-chip">&#128640;</div>
           <div class="act-text">
-            <span class="title">New Sheet (Next Week)</span>
-            <span class="sub">1-click copy + dates +7 + auto-schedule</span>
+            <span class="title">New Week Tab (Same Sheet)</span>
+            <span class="sub">1-click next week tab + dates +7 + auto-schedule</span>
           </div>
         </button>
         <button class="action-btn" onclick="runAutoSchedule(this)">
@@ -1309,11 +1309,15 @@
     async function runCreateNewSheet(btn) {
       if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in \u2699 first.'); return; }
       btn.disabled = true;
-      showToast('Creating new next-week sheet & auto-scheduling...');
+      showToast('Creating next week tab & auto-scheduling...');
       const res = await callApiPost('createNewSheet');
       btn.disabled = false;
       showToast(res.message);
       if (res.url) window.open(res.url, '_blank');
+      if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    init();
     }
 
     async function runAutoSchedule(btn) {

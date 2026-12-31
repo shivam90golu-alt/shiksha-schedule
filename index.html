@@ -7,7 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Shiksha Nation" />
-  <title>Shiksha Nation &#8212; Schedule Control Center</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Shiksha Nation — Schedule App</title>
   <style>
     :root {
       /* Default Theme: Shiksha Classic (Logo Navy + Coral-Magenta-Blue) */
@@ -372,7 +374,17 @@
     }
     .badge-free { background: var(--free-bg); color: var(--free-text); border-color: var(--free-border); }
     .badge-busy { background: var(--busy-bg); color: var(--busy-text); border-color: var(--busy-border); max-width: 165px; overflow: hidden; text-overflow: ellipsis; }
+    .badge-warn { background: rgba(245, 158, 11, 0.14); color: #B45309; border-color: rgba(245, 158, 11, 0.35); }
+    body.dark .badge-warn { color: #FCD34D; }
     .badge-code { background: var(--code-bg); color: var(--code-text); border-color: var(--accent-border); font-weight: 700; }
+
+    .bw-mode-group { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+    .bw-mode-btn { background: transparent; border: none; padding: 6px 13px; border-radius: 7px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .bw-mode-btn.active { background: var(--accent-grad); color: #FFF; }
+    .bw-bar-wrap { width: 92px; height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .bw-bar { height: 100%; background: var(--accent-grad); border-radius: 999px; }
+    .bw-bar.over { background: linear-gradient(90deg, #EF4444, #DC2626); }
+    .scope-note { font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .split-grid { display: grid; grid-template-columns: 1fr 1.65fr; gap: 16px; }
 
@@ -405,7 +417,7 @@
       z-index: 50;
       box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
     }
-    .bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+    .bottom-nav-inner { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
     .bnav-btn {
       background: transparent;
       border: none;
@@ -527,7 +539,7 @@
       </svg>
       <div class="brand-title">
         <h1>SHIKSHA NATION</h1>
-        <p>Schedule Control Center &middot; v11</p>
+        <p>Schedule Control Center &middot; v12</p>
       </div>
     </div>
 
@@ -578,6 +590,13 @@
           <span class="sub">Time-slot wise FREE / Busy matrix</span>
         </div>
       </button>
+      <button class="action-btn" onclick="switchTab('bandwidth')">
+        <div class="act-chip">&#128202;</div>
+        <div class="act-text">
+          <span class="title">Bandwidth &amp; Work Hours</span>
+          <span class="sub">Daily, Weekly &amp; Monthly hours report</span>
+        </div>
+      </button>
       <button class="action-btn" onclick="runShiftDates(this)">
         <div class="act-chip">&#128197;</div>
         <div class="act-text">
@@ -591,6 +610,7 @@
     <div class="tabs">
       <button class="tab-btn active" id="tabBtnBatch" onclick="switchTab('batch')">&#128197; Schedule &amp; Edit</button>
       <button class="tab-btn" id="tabBtnAvail" onclick="switchTab('avail')">&#128105;&#8205;&#127979; Faculty Availability</button>
+      <button class="tab-btn" id="tabBtnBandwidth" onclick="switchTab('bandwidth')">&#128202; Bandwidth &amp; Hours</button>
       <button class="tab-btn" id="tabBtnHistory" onclick="switchTab('history')">&#128220; Past &amp; Date History</button>
       <button class="tab-btn" id="tabBtnLeaves" onclick="switchTab('leaves')">&#127958; Teacher Leaves</button>
       <button class="tab-btn" id="tabBtnActions" onclick="switchTab('actions')">&#9889; Tools</button>
@@ -655,6 +675,54 @@
         </table>
       </div>
       <div class="mobile-cards" id="availCards"></div>
+    </div>
+
+    <!-- Panel 2A: Faculty Bandwidth & Work Hours -->
+    <div class="panel hidden" id="panelBandwidth">
+      <div class="panel-header">
+        <h2>Faculty Bandwidth &amp; Work Hours</h2>
+        <div class="bw-mode-group">
+          <button class="bw-mode-btn" id="bwBtnDaily" onclick="setBwMode('daily')">Daily</button>
+          <button class="bw-mode-btn active" id="bwBtnWeekly" onclick="setBwMode('weekly')">Weekly</button>
+          <button class="bw-mode-btn" id="bwBtnMonthly" onclick="setBwMode('monthly')">Monthly</button>
+        </div>
+      </div>
+
+      <div class="controls" style="margin-bottom:12px;">
+        <select id="bwPeriodSelect" style="flex:1.4;min-width:170px;" onchange="loadBandwidth()"></select>
+        <select id="bwKindFilter" style="flex:1;min-width:130px;" onchange="renderBandwidthRows()">
+          <option value="all">All (Reg + Extra + Demo)</option>
+          <option value="regular">Regular Batches Only</option>
+          <option value="extra">Extra + Demo Only</option>
+        </select>
+        <input type="text" id="bwSearch" placeholder="Search code, faculty, subject..." oninput="renderBandwidthRows()" style="flex:1.3;min-width:165px;" />
+        <button class="icon-btn" onclick="exportBandwidthCsv()" title="Download CSV Report">&#11015; CSV</button>
+      </div>
+
+      <div class="stats-row" style="margin-bottom:12px;">
+        <div class="stat-pill"><div class="lbl">Total Work Hours</div><div class="val" id="bwStatHours">--</div></div>
+        <div class="stat-pill"><div class="lbl">Total Classes</div><div class="val" id="bwStatClasses">--</div></div>
+        <div class="stat-pill"><div class="lbl">Reg / Ext / Demo</div><div class="val" id="bwStatBreak" style="font-size:16px;padding-top:4px;">--</div></div>
+        <div class="stat-pill"><div class="lbl">Over Target</div><div class="val" id="bwStatOver">--</div></div>
+      </div>
+
+      <div class="scope-note">
+        <span id="bwSpanNote">Loading regular, extra &amp; demo tabs...</span>
+        <button class="icon-btn" onclick="runSyncBandwidthTab(this)">&#128260; Update Sheet Tab</button>
+      </div>
+
+      <div class="table-wrap desktop-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th><th>Faculty Name</th><th>Subject</th>
+              <th>Reg</th><th>Extra</th><th>Demo</th><th>Total</th><th>Hours</th><th>Bandwidth</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="bwBody"></tbody>
+        </table>
+      </div>
+      <div class="mobile-cards" id="bwCards"></div>
     </div>
 
     <!-- Panel 2B: Past & Date-Wise Class History -->
@@ -744,6 +812,7 @@
     <div class="bottom-nav-inner">
       <button class="bnav-btn active" id="bnavBatch" onclick="switchTab('batch')"><span class="ico">&#128197;</span>Schedule</button>
       <button class="bnav-btn" id="bnavAvail" onclick="switchTab('avail')"><span class="ico">&#128105;&#8205;&#127979;</span>Free</button>
+      <button class="bnav-btn" id="bnavBandwidth" onclick="switchTab('bandwidth')"><span class="ico">&#128202;</span>Hours</button>
       <button class="bnav-btn" id="bnavHistory" onclick="switchTab('history')"><span class="ico">&#128220;</span>History</button>
       <button class="bnav-btn" id="bnavLeaves" onclick="switchTab('leaves')"><span class="ico">&#127958;</span>Leaves</button>
       <button class="bnav-btn" id="bnavActions" onclick="switchTab('actions')"><span class="ico">&#9889;</span>Tools</button>
@@ -822,6 +891,8 @@
     let availCache = [];
     let historyCache = [];
     let batchSchedCache = null;
+    let bwMode = 'weekly';
+    let bwCache = null;
     let deferredPrompt = null;
 
     // Color Theme & Auto-Night Mode (after 5:00 PM)
@@ -892,7 +963,7 @@
     }
 
     function switchTab(tab) {
-      ['batch', 'avail', 'history', 'leaves', 'actions'].forEach(t => {
+      ['batch', 'avail', 'bandwidth', 'history', 'leaves', 'actions'].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById('panel' + cap).classList.toggle('hidden', t !== tab);
         const tb = document.getElementById('tabBtn' + cap);
@@ -900,6 +971,7 @@
         const bb = document.getElementById('bnav' + cap);
         if (bb) bb.classList.toggle('active', t === tab);
       });
+      if (tab === 'bandwidth' && !bwCache) loadBandwidth();
     }
 
     function openSettings() {
@@ -968,6 +1040,7 @@
           else if (action === 'batch') runner.getBatchSchedule(params.batch);
           else if (action === 'leaves') runner.getLeavesData();
           else if (action === 'history') runner.getDateHistory(params.date);
+          else if (action === 'bandwidth') runner.getBandwidthReport(params.mode || 'weekly', params.key || '');
         });
       }
       apiUrl = normalizeApiUrl(apiUrl);
@@ -992,6 +1065,7 @@
           else if (action === 'clearWeek') runner.clearPlannerSubjects();
           else if (action === 'addLeave') runner.addTeacherLeave(payload.code, payload.date, payload.note);
           else if (action === 'removeLeave') runner.removeTeacherLeave(payload.rowNum);
+          else if (action === 'syncBandwidth') runner.syncBandwidthSheetTab();
         });
       }
       apiUrl = normalizeApiUrl(apiUrl);
@@ -1060,8 +1134,22 @@
       if (isGAS || apiUrl) {
         loadBatchData();
         loadAvailability();
+        loadBandwidth();
         loadHistory(hSel.value);
         loadLeaves();
+      } else {
+        bwCache = {
+          activeMode: 'weekly', activeKey: 'demo', activeLabel: 'Demo Preview',
+          dateSpanNote: 'Connect Google Sheet in \u2699 for live hidden + visible sheet hours',
+          targetClasses: 20,
+          periods: { daily: [{ key: 'demo', label: '31 Dec 2026' }], weekly: [{ key: 'demo', label: '28 Dec - 3 Jan 2027' }], monthly: [{ key: 'demo', label: 'Dec 2026' }] },
+          summary: { totalHours: 51.33, totalClasses: 60, regularCount: 52, extraCount: 6, demoCount: 2, activeFaculty: 2, overloadedCount: 0 },
+          rows: [
+            { code: 'PSC', name: 'Pragati Shukla', subject: 'CHEMISTRY', regular: 16, extra: 2, demo: 0, totalClasses: 18, totalHours: 16.5, pct: 90, status: 'HIGH' },
+            { code: 'RKM', name: 'Ratan Kalra', subject: 'MATHS', regular: 2, extra: 3, demo: 8, totalClasses: 13, totalHours: 11.2, pct: 65, status: 'BALANCED' }
+          ]
+        };
+        renderBandwidthPanel(bwCache);
       }
     }
 
@@ -1125,7 +1213,7 @@
           <td>${s.date}</td>
           ${isAll ? '' : `<td>${s.day}</td>`}
           <td>${s.timeSlot}</td>
-          <td><select class="slot-select" onchange="onSlotChange(${s.rowNum}, this.value)">${buildOptionsFor(s.batch, s.subject)}</select></td>
+          <td>${s.rowNum ? `<select class="slot-select" onchange="onSlotChange(${s.rowNum}, this.value)">${buildOptionsFor(s.batch, s.subject)}</select>` : `<strong>${s.subject || '-'}</strong>`}</td>
           <td>${s.code ? `<span class="badge badge-code">${s.code}</span>` : '-'}</td>
           <td>${s.clash ? `<span class="badge ${s.clash === 'OK' ? 'badge-free' : 'badge-busy'}">${s.clash}</span>` : '-'}</td>
         </tr>
@@ -1141,7 +1229,7 @@
             </div>
             ${s.clash ? `<span class="badge ${s.clash === 'OK' ? 'badge-free' : 'badge-busy'}">${s.clash}</span>` : ''}
           </div>
-          <select class="slot-select full-w" onchange="onSlotChange(${s.rowNum}, this.value)">${buildOptionsFor(s.batch, s.subject)}</select>
+          ${s.rowNum ? `<select class="slot-select full-w" onchange="onSlotChange(${s.rowNum}, this.value)">${buildOptionsFor(s.batch, s.subject)}</select>` : `<div style="font-weight:700;font-size:13px;">${s.subject || '-'}</div>`}
         </div>
       `).join('');
     }
@@ -1210,6 +1298,109 @@
           </div>
         </div>
       `).join('');
+    }
+
+    function setBwMode(m) {
+      bwMode = m;
+      ['Daily', 'Weekly', 'Monthly'].forEach(k => {
+        const el = document.getElementById('bwBtn' + k);
+        if (el) el.classList.toggle('active', k.toLowerCase() === m);
+      });
+      document.getElementById('bwPeriodSelect').innerHTML = '';
+      loadBandwidth();
+    }
+
+    async function loadBandwidth() {
+      if (!isGAS && !apiUrl) return;
+      const pSel = document.getElementById('bwPeriodSelect');
+      const key = pSel ? pSel.value : '';
+      try {
+        bwCache = await callApiGet('bandwidth', { mode: bwMode, key });
+        renderBandwidthPanel(bwCache);
+      } catch (e) {
+        showToast('Bandwidth load error: ' + (e && e.message ? e.message : 'Check \u2699'));
+      }
+    }
+
+    function renderBandwidthPanel(data) {
+      if (!data) return;
+      const pSel = document.getElementById('bwPeriodSelect');
+      const opts = (data.periods && data.periods[data.activeMode]) ? data.periods[data.activeMode] : [];
+      pSel.innerHTML = opts.map(o => `<option value="${o.key}">${o.label}</option>`).join('');
+      if (data.activeKey) pSel.value = data.activeKey;
+
+      const sum = data.summary || {};
+      document.getElementById('bwStatHours').textContent = (sum.totalHours || 0) + ' hrs';
+      document.getElementById('bwStatClasses').textContent = sum.totalClasses || 0;
+      document.getElementById('bwStatBreak').textContent = `${sum.regularCount || 0} / ${sum.extraCount || 0} / ${sum.demoCount || 0}`;
+      document.getElementById('bwStatOver').textContent = sum.overloadedCount || 0;
+      document.getElementById('bwSpanNote').textContent = data.dateSpanNote || '';
+      renderBandwidthRows();
+    }
+
+    function renderBandwidthRows() {
+      if (!bwCache) return;
+      const q = (document.getElementById('bwSearch').value || '').toLowerCase();
+      const kf = document.getElementById('bwKindFilter').value || 'all';
+      const rows = (bwCache.rows || []).filter(r => {
+        if (q && !(r.code + ' ' + r.name + ' ' + r.subject).toLowerCase().includes(q)) return false;
+        if (kf === 'regular' && r.regular === 0) return false;
+        if (kf === 'extra' && (r.extra + r.demo) === 0) return false;
+        return true;
+      });
+      const tbody = document.getElementById('bwBody');
+      const cards = document.getElementById('bwCards');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:20px;">No matching faculty.</td></tr>';
+        cards.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);">No matching faculty.</div>';
+        return;
+      }
+      const badgeCls = st => st === 'OVER' ? 'badge-busy' : (st === 'HIGH' ? 'badge-warn' : 'badge-free');
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><span class="badge badge-code">${r.code}</span></td>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.subject || '-'}</td>
+          <td>${r.regular}</td>
+          <td>${r.extra}</td>
+          <td>${r.demo}</td>
+          <td><strong>${r.totalClasses}</strong></td>
+          <td><strong>${r.totalHours} hrs</strong></td>
+          <td><div class="bw-bar-wrap"><div class="bw-bar ${r.status === 'OVER' ? 'over' : ''}" style="width:${Math.min(100, r.pct)}%"></div></div><span style="font-size:11px;color:var(--muted);">${r.pct}%</span></td>
+          <td><span class="badge ${badgeCls(r.status)}">${r.status}</span></td>
+        </tr>
+      `).join('');
+      cards.innerHTML = rows.map(r => `
+        <div class="m-card">
+          <div class="m-card-top">
+            <div><span class="badge badge-code">${r.code}</span> <strong>${r.name}</strong> <span class="m-card-sub">(${r.subject || ''})</span></div>
+            <span class="badge ${badgeCls(r.status)}">${r.totalHours} hrs</span>
+          </div>
+          <div class="m-card-sub">Reg: ${r.regular} &middot; Extra: ${r.extra} &middot; Demo: ${r.demo} &middot; Total: <strong>${r.totalClasses}</strong> (${r.pct}% ${r.status})</div>
+        </div>
+      `).join('');
+    }
+
+    function exportBandwidthCsv() {
+      if (!bwCache || !bwCache.rows) return;
+      const lines = ['Code,Faculty Name,Subject,Regular,Extra,Demo,Total Classes,Total Hours,Bandwidth %,Status'];
+      bwCache.rows.forEach(r => lines.push([r.code, `"${r.name}"`, `"${r.subject}"`, r.regular, r.extra, r.demo, r.totalClasses, r.totalHours, r.pct + '%', r.status].join(',')));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `shiksha-bandwidth-${bwCache.activeMode}-${bwCache.activeKey || 'report'}.csv`;
+      a.click();
+    }
+
+    async function runSyncBandwidthTab(btn) {
+      if (!isGAS && !apiUrl) { showToast('Connect Google Sheet URL in \u2699 first.'); return; }
+      btn.disabled = true;
+      showToast('Syncing Bandwidth & Hours tab in Google Sheet...');
+      try {
+        const res = await callApiPost('syncBandwidth');
+        showToast(res.message);
+      } catch (e) { showToast('Error syncing sheet tab.'); }
+      btn.disabled = false;
     }
 
     function onHistorySelectChange() {

@@ -539,7 +539,7 @@
       </svg>
       <div class="brand-title">
         <h1>SHIKSHA NATION</h1>
-        <p>Schedule Control Center &middot; v12</p>
+        <p>Schedule Control Center &middot; v13</p>
       </div>
     </div>
 
@@ -1004,8 +1004,13 @@
         const txt = await res.text();
         try {
           const j = JSON.parse(txt);
-          box.style.color = '#10B981';
-          box.textContent = `Connected! Found ${j.stats ? j.stats.scheduledCount : 0} classes & ${j.batches ? j.batches.length : 0} batches.`;
+          if (!j.hasBandwidth) {
+            box.style.color = '#D97706';
+            box.textContent = 'Connected to OLD Code.gs! Apps Script mein naya Code.gs Save karke Deploy > Manage deployments > New version karein.';
+          } else {
+            box.style.color = '#10B981';
+            box.textContent = `Connected (v12+)! Found ${j.stats ? j.stats.scheduledCount : 0} classes & ${j.batches ? j.batches.length : 0} batches.`;
+          }
         } catch (err) {
           box.style.color = '#DC2626';
           box.textContent = 'Apps Script returned HTML instead of JSON. Update Code.gs & Deploy New Version (Anyone).';
@@ -1324,6 +1329,14 @@
 
     function renderBandwidthPanel(data) {
       if (!data) return;
+      if (data.ok === false) {
+        const msg = 'Apps Script update pending: Sheet > Extensions > Apps Script mein naya Code.gs Save karke Deploy > Manage deployments > Edit > Version: New version > Deploy karein (ya Settings mein naya /exec URL paste karein). [' + (data.message || '') + ']';
+        document.getElementById('bwSpanNote').innerHTML = '<strong style="color:#DC2626;">' + msg + '</strong>';
+        document.getElementById('bwBody').innerHTML = '<tr><td colspan="10" style="text-align:center;padding:20px;color:#DC2626;font-weight:600;">' + msg + '</td></tr>';
+        document.getElementById('bwCards').innerHTML = '<div style="padding:14px;color:#DC2626;font-weight:600;">' + msg + '</div>';
+        showToast('Deploy New Version in Apps Script!');
+        return;
+      }
       const pSel = document.getElementById('bwPeriodSelect');
       const opts = (data.periods && data.periods[data.activeMode]) ? data.periods[data.activeMode] : [];
       pSel.innerHTML = opts.map(o => `<option value="${o.key}">${o.label}</option>`).join('');
